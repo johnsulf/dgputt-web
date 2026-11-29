@@ -13,6 +13,8 @@ import type { LeagueInstance } from "@/app/interfaces/league";
 import { EventsTab } from "@/app/components/league/events-tab";
 import { LeaderboardTab } from "@/app/components/league/leaderboard-tab";
 import { SeasonSelector } from "@/app/components/league/season-selector";
+import { Breadcrumb } from "@/app/components/event/live-event-header";
+import { useDocumentTitle } from "@/lib/use-document-title";
 
 export default function LeagueDetailPage({
   params,
@@ -25,6 +27,7 @@ export default function LeagueDetailPage({
   const [loading, setLoading] = useState(true);
   const [seasonFilter, setSeasonFilter] = useState<string | null>(null);
   const seasonInitialized = useRef(false);
+  useDocumentTitle(league?.title);
 
   useEffect(() => {
     if (authLoading) return;
@@ -72,7 +75,7 @@ export default function LeagueDetailPage({
       <div className="flex flex-col items-center justify-center gap-4 p-12">
         <p className="text-muted-foreground">League not found.</p>
         <Link href="/leagues">
-          <Button variant="outline">Back to Leagues</Button>
+          <Button variant="outline">Back to leagues</Button>
         </Link>
       </div>
     );
@@ -87,9 +90,7 @@ export default function LeagueDetailPage({
 
   return (
     <div className="p-4">
-      <Link href="/leagues">
-        <Button variant="outline">Back to Leagues</Button>
-      </Link>
+      <Breadcrumb league={league} />
 
       {/* Hero */}
       <div className="mt-4 rounded-3xl bg-secondary/10 p-6 sm:p-10">
@@ -180,8 +181,8 @@ export default function LeagueDetailPage({
 function LeagueDetailSkeleton() {
   return (
     <div className="p-4">
-      {/* Back button */}
-      <Skeleton className="h-9 w-32" />
+      {/* Breadcrumb */}
+      <Skeleton className="h-5 w-48" />
 
       {/* Hero */}
       <div className="mt-4 rounded-3xl border bg-card p-6 sm:p-10">

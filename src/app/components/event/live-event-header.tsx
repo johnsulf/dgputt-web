@@ -34,34 +34,44 @@ import { LiveDot, RoundProgressBar } from "./live-parts";
 
 // Breadcrumb and header card shared by the live event pages.
 
-export const CARD_SHADOW = "shadow-[0_1px_2px_rgba(0,0,0,.08)]";
+/** Lifted live-score cards: see DESIGN.md section 11, "Cards". */
+export const CARD_SHADOW = "shadow-card";
 
+/** Leagues > league [> event]. The last item is the current page. */
 export function Breadcrumb({
   league,
   event,
 }: {
   league: LeagueInstance;
-  event: LeagueEvent;
+  event?: LeagueEvent;
 }) {
   const chevron = (
     <HugeiconsIcon icon={ArrowRight01Icon} className="size-4.5 shrink-0" />
   );
   return (
-    <nav className="flex min-w-0 items-center gap-1.5 text-sm text-[#8B8B8B]">
-      <Link href="/leagues" className="shrink-0 hover:text-[#212121]">
+    <nav className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
+      <Link href="/leagues" className="shrink-0 hover:text-foreground">
         Leagues
       </Link>
       {chevron}
-      <Link
-        href={`/leagues/${league.id}`}
-        className="truncate hover:text-[#212121]"
-      >
-        {league.title || "League"}
-      </Link>
-      {chevron}
-      <span className="truncate font-semibold text-[#212121]">
-        {event.title || "Event"}
-      </span>
+      {event ? (
+        <>
+          <Link
+            href={`/leagues/${league.id}`}
+            className="truncate hover:text-foreground"
+          >
+            {league.title || "League"}
+          </Link>
+          {chevron}
+          <span className="truncate font-semibold text-foreground">
+            {event.title || "Event"}
+          </span>
+        </>
+      ) : (
+        <span className="truncate font-semibold text-foreground">
+          {league.title || "League"}
+        </span>
+      )}
     </nav>
   );
 }
@@ -103,34 +113,35 @@ export function HeaderCard({
   const chip = "rounded-full px-2.75 py-1.25";
 
   return (
-    <div className="grid gap-8 rounded-3xl bg-[#F7F3E1] px-6 py-6 sm:px-8 sm:py-7 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end">
+    <div className="grid gap-8 rounded-3xl bg-secondary/10 px-6 py-6 sm:px-8 sm:py-7 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end">
       <div className="flex min-w-0 flex-col gap-2.5">
         <div className="flex items-center gap-2.5">
           {isLive ? (
-            <span className="inline-flex items-center gap-2 rounded-full bg-[rgba(0,158,115,.14)] px-3 py-1.25 text-xs font-bold tracking-[.08em] text-[#00704F]">
-              <LiveDot className="size-2 bg-[#009E73]" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-success/14 px-3 py-1.25 text-xs font-bold tracking-[.08em] text-success-strong">
+              <LiveDot className="size-2 bg-success" />
               LIVE
             </span>
           ) : event.finished ? (
-            <Badge className="border-green-500/30 bg-green-500/20 text-green-700">
+            // Finished is neutral: green means live or gaining.
+            <Badge className="border-transparent bg-track text-subtle-foreground">
               Finished
             </Badge>
           ) : (
-            <Badge variant="outline">Not Started</Badge>
+            <Badge variant="outline">Not started</Badge>
           )}
         </div>
-        <h1 className="m-0 font-display text-3xl leading-[1.05] font-bold text-[#212121] sm:text-[44px]">
-          {event.title || "Untitled Event"}
+        <h1 className="m-0 font-display text-3xl leading-[1.05] font-bold text-foreground sm:text-[44px]">
+          {event.title || "Untitled event"}
         </h1>
-        {meta && <div className="text-[15px] text-[#5A5A5A]">{meta}</div>}
+        {meta && <div className="text-[15px] text-subtle-foreground">{meta}</div>}
         {event.description && (
-          <p className="text-sm text-[#5A5A5A]">{event.description}</p>
+          <p className="text-sm text-subtle-foreground">{event.description}</p>
         )}
         <div className="mt-0.5 flex flex-wrap gap-1.5 text-xs font-semibold">
           {chips.map((label, i) => (
             <span
               key={label}
-              className={`${chip} ${i === 0 ? "bg-[#FDD700]" : "bg-white"}`}
+              className={`${chip} ${i === 0 ? "bg-secondary" : "bg-card"}`}
             >
               {label}
             </span>
@@ -148,11 +159,11 @@ export function HeaderCard({
                 </span>
               )}
               <span className="flex items-center gap-2">
-                <span className="size-2.5 rounded-[3px] bg-[#009E73]" />
+                <span className="size-2.5 rounded-[3px] bg-success" />
                 {stats.playing} {activeLabel}
               </span>
               <span className="flex items-center gap-2">
-                <span className="size-2.5 rounded-[3px] bg-[#212121]" />
+                <span className="size-2.5 rounded-[3px] bg-foreground" />
                 {stats.finished} of {stats.total} finished
               </span>
             </div>
@@ -284,7 +295,7 @@ export function RoundSwitcher({
   if (count <= 1) return null;
   return (
     <div
-      className={`ml-auto flex gap-0.5 overflow-x-auto rounded-xl bg-white p-0.75 text-[13px] font-semibold ${CARD_SHADOW}`}
+      className={`ml-auto flex gap-0.5 overflow-x-auto rounded-xl bg-card p-0.75 text-[13px] font-semibold ${CARD_SHADOW}`}
     >
       {Array.from({ length: count }, (_, i) => {
         const active = i === selected;
@@ -295,13 +306,13 @@ export function RoundSwitcher({
             onClick={() => onSelect(i)}
             className={`flex shrink-0 items-center gap-1.5 rounded-[9px] px-2.25 py-1.5 ${
               active
-                ? "bg-[#212121] text-white"
-                : "text-[#8B8B8B] hover:text-[#212121]"
+                ? "bg-foreground text-white"
+                : "text-muted-foreground hover:text-foreground"
             }`}
             aria-pressed={active}
           >
             {active && i === liveIndex && (
-              <span className="size-1.5 rounded-full bg-[#38C757]" />
+              <span className="size-1.5 rounded-full bg-live" />
             )}
             {labels?.[i] ?? `R${i + 1}`}
           </button>

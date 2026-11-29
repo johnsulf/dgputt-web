@@ -64,45 +64,44 @@ export default function CompetePage() {
           About dgputt
         </Link>
 
-        <section className="grid overflow-hidden rounded-3xl bg-[#092b46] text-white md:grid-cols-[minmax(0,1fr)_minmax(0,0.65fr)]">
-          <div className="flex flex-col justify-center px-6 py-10 sm:p-12">
-            <h1 className="max-w-xl text-4xl/none! tracking-tight sm:text-5xl/tight! lg:text-6xl/tight!">
-              Make the next putt count
+        <section
+          aria-labelledby="compete-heading"
+          className="grid items-center gap-6 border-b pb-6 sm:pb-8 md:grid-cols-[minmax(0,1fr)_minmax(14rem,18rem)] md:gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16"
+        >
+          <div className="min-w-0">
+            <h1
+              id="compete-heading"
+              className="max-w-[16ch] text-[clamp(1.9rem,9.5vw,2.25rem)]/[1.08]! tracking-tight text-balance sm:text-[2.75rem]/[1.08]! lg:text-[3.25rem]/[1.05]!"
+            >
+              Putting events, matches and leagues
             </h1>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-200">
+            <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-pretty text-foreground/80 sm:text-lg">
               Get your friends together for a single event, challenge someone
               to a match or run a regular putting league. Eligible events and
-              matches can count toward your putting rating.
+              matches count toward your putting rating.
             </p>
-            <nav aria-label="Ways to compete" className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#host-an-event"
-                className="inline-flex min-h-11 items-center rounded-xl bg-secondary px-4 py-2 font-semibold text-secondary-foreground transition-colors hover:bg-[#ffe16a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                Try a single event
-              </a>
-              <a
-                href="#try-a-match"
-                className="inline-flex min-h-11 items-center rounded-xl border border-white/50 px-4 py-2 font-semibold transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                Try a match
-              </a>
+            <nav aria-label="Ways to compete" className="mt-6 flex flex-wrap gap-x-6">
+              {[
+                ["#host-an-event", "Single events"],
+                ["#try-a-match", "Matches"],
+                ["#start-a-league", "Leagues"],
+                ["#ratings", "Putting rating"],
+              ].map(([href, label]) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="inline-flex min-h-11 items-center font-semibold underline decoration-current/40 underline-offset-4 hover:text-primary hover:decoration-current"
+                >
+                  {label}
+                </a>
+              ))}
             </nav>
-            <a
-              href="#ratings"
-              className="mt-3 inline-flex min-h-11 w-fit items-center font-medium underline decoration-white/50 underline-offset-4 hover:decoration-white"
-            >
-              See how the putting rating works
-            </a>
           </div>
-
-          <div className="flex items-center justify-center bg-[radial-gradient(ellipse_at_center,#1a6880,transparent_72%)] px-6 pb-8 md:p-8">
-            <PhoneFrame
-              src="/images/screenshots/event_cornhole.webp"
-              alt="An event leaderboard in dgputt showing wins and putting percentages"
-              className="h-64 sm:h-80"
-            />
-          </div>
+          <PhoneFrame
+            src="/images/screenshots/events.webp"
+            alt="The dgputt Compete screen on the Events tab, listing followed Classic Stations events with date, time, location and player count"
+            className="h-auto w-32 sm:w-36 md:w-40"
+          />
         </section>
       </div>
 
@@ -179,9 +178,9 @@ export default function CompetePage() {
         ))}
       </div>
 
-      <section id="ratings" className="scroll-mt-6 space-y-3 rounded-3xl bg-[#092b46] p-6 text-white sm:p-10">
+      <section id="ratings" className="scroll-mt-6 space-y-3 rounded-3xl bg-primary-deep p-6 text-primary-deep-foreground sm:p-10">
         <h2>One putting rating across competitions</h2>
-        <p className="max-w-2xl leading-relaxed text-slate-100">
+        <p className="max-w-2xl leading-relaxed text-primary-deep-foreground/90">
           Your putting rating starts at 1500. Eligible rated rounds in leagues
           and standalone events, and rated one-on-one matches, all contribute
           to that same rating. League standings have their own season points

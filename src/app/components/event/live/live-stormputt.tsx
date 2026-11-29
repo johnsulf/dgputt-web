@@ -83,7 +83,7 @@ export function LiveStormPuttBoard({ event }: { event: LeagueEvent }) {
             <div className="ml-auto flex w-65 shrink-0 flex-col gap-1.5">
               <div className="flex justify-end gap-3.5 text-xs font-semibold text-(--tv-muted)">
                 <span className="flex items-center gap-1.5">
-                  <span className="size-2 rounded-[2px] bg-[#38C757]" />
+                  <span className="size-2 rounded-[2px] bg-live" />
                   {roundStats.playing} putting
                 </span>
                 <span className="flex items-center gap-1.5">

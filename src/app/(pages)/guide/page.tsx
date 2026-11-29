@@ -207,10 +207,10 @@ function FormatPicker({ items }: { items: GuideItem[] }) {
           : [];
         return (
           <TabsContent key={name} value={name} keepMounted className="space-y-4 rounded-2xl border bg-card p-4 text-base focus-visible:ring-2 focus-visible:ring-ring sm:p-6">
-            <div className="grid items-center gap-4 rounded-xl bg-[#092b46] p-4 text-white sm:grid-cols-[1fr_1fr] sm:p-5">
+            <div className="grid items-center gap-4 rounded-xl bg-primary-deep p-4 text-primary-deep-foreground sm:grid-cols-[1fr_1fr] sm:p-5">
               <div>
-                <p className="font-display text-3xl font-bold text-[#ffda33]">{headline}</p>
-                <p className="text-slate-100">{label}</p>
+                <p className="font-display text-3xl font-bold text-secondary-bright">{headline}</p>
+                <p className="text-primary-deep-foreground/90">{label}</p>
               </div>
               <p className="font-semibold sm:justify-self-end sm:text-right">{use}</p>
             </div>
@@ -247,7 +247,7 @@ function EventDayGuide({ items }: { items: GuideItem[] }) {
       <GuideTabList label="Event day stages" names={eventStages.map(({ name }) => name)} />
       {eventStages.map(({ name, actions, details }) => (
         <TabsContent key={name} value={name} keepMounted className="space-y-3 text-base focus-visible:ring-2 focus-visible:ring-ring">
-          <ol className="grid gap-3 rounded-2xl bg-[#092b46] p-4 text-white sm:grid-cols-3 sm:p-5">
+          <ol className="grid gap-3 rounded-2xl bg-primary-deep p-4 text-primary-deep-foreground sm:grid-cols-3 sm:p-5">
             {actions.map((action, index) => (
               <li key={action} className="flex items-center gap-3 font-medium sm:items-start">
                 <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-secondary text-sm font-bold text-secondary-foreground">
@@ -266,9 +266,9 @@ function EventDayGuide({ items }: { items: GuideItem[] }) {
 
 function RatingOverview() {
   return (
-    <dl className="w-fit rounded-2xl bg-[#092b46] px-6 py-4 text-white">
-      <dt className="font-semibold text-slate-100">Starting rating</dt>
-      <dd className="mt-1 font-display text-4xl font-bold text-[#ffda33]">1500</dd>
+    <dl className="w-fit rounded-2xl bg-primary-deep px-6 py-4 text-primary-deep-foreground">
+      <dt className="font-semibold text-primary-deep-foreground/90">Starting rating</dt>
+      <dd className="mt-1 font-display text-4xl font-bold text-secondary-bright">1500</dd>
     </dl>
   );
 }
@@ -364,7 +364,7 @@ function ReferenceSection({ section }: { section: GuideSection }) {
       {section.intro && <p>{section.intro}</p>}
       {section.id === "ratings" && <RatingOverview />}
       {section.id === "players" && (
-        <Link href="/guide/players" className="inline-flex min-h-11 items-center rounded-xl bg-secondary px-4 py-2 font-semibold text-secondary-foreground hover:bg-[#ffe16a]">
+        <Link href="/guide/players" className="inline-flex min-h-11 items-center rounded-xl bg-secondary px-4 py-2 font-semibold text-secondary-foreground hover:bg-secondary-bright">
           Read the player guide
         </Link>
       )}
@@ -400,57 +400,49 @@ export default function GuidePage() {
         <JsonLd key={i} data={d} />
       ))}
 
-      <header className="space-y-4">
-        <nav aria-label="Breadcrumb" className="text-sm">
-          <Link href="/" className="hover:underline">
+      <header className="border-b pb-8 sm:pb-10">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-foreground/70">
+          <Link href="/" className="underline-offset-4 hover:underline">
             dgputt
-          </Link>{" "}
-          <span aria-hidden="true">/</span>{" "}
-          <span aria-current="page">League guide</span>
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-foreground">League guide</span>
         </nav>
-        <div className="grid overflow-hidden rounded-3xl bg-[#092b46] text-white md:grid-cols-[minmax(0,1fr)_minmax(0,0.58fr)]">
-          <div className="flex flex-col justify-center px-6 py-8 sm:p-10 lg:p-12">
-            <h1 className="max-w-xl text-4xl/tight! tracking-tight sm:text-5xl/tight!">
+        <div className="mt-6 grid items-center gap-6 md:mt-8 md:grid-cols-[minmax(0,1fr)_minmax(14rem,18rem)] md:gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+          <div className="min-w-0">
+            <h1 className="max-w-[16ch] text-4xl/[1.08]! tracking-tight text-balance sm:text-[2.75rem]/[1.08]!">
               How to run a putting league
             </h1>
-            <p className="mt-4 max-w-lg text-lg leading-relaxed text-slate-100">
+            <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-foreground/80 sm:text-lg">
               Bring your putting crew back week after week. Run events in the
               dgputt app, follow the season standings and see how your putting
               rating changes as you play.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6">
               <a
                 href="#quick-start"
-                className="inline-flex min-h-11 items-center rounded-xl bg-secondary px-4 py-2 font-semibold text-secondary-foreground hover:bg-[#ffe16a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="inline-flex min-h-11 items-center rounded-md bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground hover:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               >
                 Set up your league
               </a>
-              <a
-                href="#ratings"
-                className="inline-flex min-h-11 items-center rounded-xl border border-white/50 px-4 py-2 font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                How ratings work
-              </a>
-              <Link
-                href="/guide/players"
-                className="inline-flex min-h-11 items-center rounded-xl border border-white/50 px-4 py-2 font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                Join as a player
-              </Link>
+              <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium underline-offset-4 [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center [&>a]:underline [&>a]:decoration-foreground/35 [&>a:hover]:decoration-current [&>a:focus-visible]:outline-2 [&>a:focus-visible]:outline-offset-2 [&>a:focus-visible]:outline-ring">
+                <a href="#ratings">How ratings work</a>
+                <Link href="/guide/players">Join as a player</Link>
+              </div>
             </div>
           </div>
-          <figure className="flex flex-col items-center justify-center gap-3 bg-[radial-gradient(ellipse_at_center,#1a6880,transparent_75%)] px-6 pb-8 md:p-8">
-            <ScreenshotPreview {...screenshot} className="rounded-[1.5rem] sm:rounded-[1.75rem]">
+          <figure className="flex flex-col items-center gap-2.5">
+            <ScreenshotPreview {...screenshot} className="rounded-2xl">
               <Image
                 src={screenshot.src}
                 alt={screenshot.alt}
                 width={1320}
                 height={2868}
                 loading="eager"
-                className="h-auto w-28 rounded-[1.5rem] border-4 border-[#061b2c] sm:w-40 sm:rounded-[1.75rem]"
+                className="h-auto w-28 rounded-2xl border-2 border-foreground md:w-32"
               />
             </ScreenshotPreview>
-            <figcaption className="text-center text-sm text-slate-100">
+            <figcaption className="text-center text-sm text-foreground/70">
               Browse leagues and their events in the app.
             </figcaption>
           </figure>
@@ -513,7 +505,7 @@ function WebGuide() {
 
   return (
     <section id="web" aria-labelledby="web-heading" className="scroll-mt-8 space-y-8">
-      <div className="rounded-3xl bg-[#092b46] p-5 text-white sm:p-8">
+      <div className="rounded-3xl bg-primary-deep p-5 text-primary-deep-foreground sm:p-8">
         <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-start">
           <div className="space-y-2">
             <h2 id="web-heading" className="m-0 text-white">dgputt Web</h2>
@@ -522,7 +514,7 @@ function WebGuide() {
               season, or put the live leaderboard on a screen at your venue.
             </p>
           </div>
-          <Link href="/leagues" className="inline-flex min-h-11 w-fit items-center rounded-xl bg-secondary px-4 py-2 font-semibold text-secondary-foreground hover:bg-[#ffe16a]">
+          <Link href="/leagues" className="inline-flex min-h-11 w-fit items-center rounded-xl bg-secondary px-4 py-2 font-semibold text-secondary-foreground hover:bg-secondary-bright">
             Browse leagues
           </Link>
         </div>
@@ -537,7 +529,7 @@ function WebGuide() {
         <h3 id="web-results" className="scroll-mt-8 font-display text-xl font-bold">Find event results</h3>
         <p>
           Open your league and choose <strong>Events</strong>. Select an ongoing
-          event to follow live scores, or look under <strong>Finished Events</strong>{" "}
+          event to follow live scores, or look under <strong>Finished events</strong>{" "}
           for past results. If your league uses seasons, select the season you
           want first.
         </p>

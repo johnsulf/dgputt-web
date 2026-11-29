@@ -181,7 +181,7 @@ export function PlayerBoard({
   );
   if (players.length === 0) {
     return (
-      <div className="flex min-h-0 flex-1 items-center justify-center rounded-[14px] bg-(--tv-panel) text-[#8B8B8B]">
+      <div className="flex min-h-0 flex-1 items-center justify-center rounded-[14px] bg-(--tv-panel) text-muted-foreground">
         No players yet.
       </div>
     );
@@ -214,13 +214,13 @@ export function PlayerBoard({
             className="flex min-h-0 flex-col overflow-hidden rounded-[14px] bg-(--tv-panel) px-3 pt-1 pb-1.5"
           >
             <div
-              className="grid gap-2 py-1.5 text-[11px] font-semibold tracking-[.05em] text-(--tv-muted) uppercase"
+              className="grid gap-2 py-1.5 text-xs font-semibold text-(--tv-muted)"
               style={gridStyle}
             >
               <span>#</span>
               <span />
               <span>Player</span>
-              <span className="tracking-normal normal-case">{trackHeader}</span>
+              <span>{trackHeader}</span>
               <span className="text-right">Rnd</span>
               <span className="text-right text-(--tv-ink)">{totalLabel}</span>
             </div>
@@ -245,8 +245,8 @@ export function PlayerBoard({
                     </span>
                     <Movement value={p.movement} tone={tone} />
                     <span
-                      className={`text-[15px] leading-[1.15] font-semibold break-words ${
-                        p.muted ? "text-[#8B8B8B]" : ""
+                      className={`min-w-0 truncate text-[15px] leading-[1.15] font-semibold ${
+                        p.muted ? "text-muted-foreground" : ""
                       }`}
                     >
                       {p.name}
@@ -271,7 +271,7 @@ export function PlayerBoard({
                   </motion.div>
                   {/* Pinned leaders end here; the page's own players follow. */}
                   {col === 0 && pinned > 0 && i === pinned - 1 && (
-                    <div className="my-0.5 h-0.5 shrink-0 rounded bg-[#FDD700]/40" />
+                    <div className="my-0.5 h-0.5 shrink-0 rounded bg-secondary/40" />
                   )}
                 </Fragment>
               ))}
@@ -323,7 +323,7 @@ function TilesWithStandings({
         {tiles.map((p) => (
           <div
             key={p.id}
-            className={`flex min-h-0 flex-col justify-center gap-1.5 rounded-xl border px-3.5 py-2 transition-colors duration-200 ${
+            className={`flex min-h-0 flex-col justify-center gap-1.5 rounded-xl border px-3.5 py-2 transition-colors duration-200 motion-reduce:transition-none ${
               p.active
                 ? "border-(--tv-active-line) bg-(--tv-tile-active)"
                 : "border-(--tv-tile-line) bg-(--tv-tile)"
@@ -333,8 +333,8 @@ function TilesWithStandings({
                 fit 16 tiles. */}
             <div className="flex items-baseline gap-2">
               <span
-                className={`min-w-0 flex-1 text-base leading-[1.15] font-semibold break-words ${
-                  p.muted ? "text-[#8B8B8B]" : ""
+                className={`min-w-0 flex-1 truncate text-base leading-[1.15] font-semibold ${
+                  p.muted ? "text-muted-foreground" : ""
                 }`}
               >
                 {p.name}
@@ -369,7 +369,7 @@ function TilesWithStandings({
 
       <div className="flex min-h-0 flex-col overflow-hidden rounded-[14px] bg-(--tv-panel) px-3.5 py-1.5">
         <div
-          className={`${STANDINGS_GRID} py-1.5 text-[11px] font-semibold tracking-[.05em] text-(--tv-muted) uppercase`}
+          className={`${STANDINGS_GRID} py-1.5 text-xs font-semibold text-(--tv-muted)`}
         >
           <span>#</span>
           <span />
@@ -396,8 +396,8 @@ function TilesWithStandings({
                 </span>
                 <Movement value={p.movement} tone={tone} />
                 <span
-                  className={`min-w-0 text-[15px] leading-[1.15] font-semibold break-words ${
-                    p.muted ? "text-[#8B8B8B]" : ""
+                  className={`min-w-0 truncate text-[15px] leading-[1.15] font-semibold ${
+                    p.muted ? "text-muted-foreground" : ""
                   }`}
                 >
                   {p.name}
@@ -427,7 +427,7 @@ export interface TrackCell {
 
 function cellClass(state: TrackCell["state"]): string {
   return state === "current"
-    ? "bg-[#FDD700] text-[#212121]"
+    ? "bg-secondary text-foreground"
     : state === "todo"
       ? "bg-(--tv-track)"
       : state === "dns"
@@ -470,7 +470,7 @@ export function CountCells({
   const cellSize = wrapped
     ? size === "tile"
       ? "h-4.5 rounded-[5px] text-[11px]"
-      : "h-3.75 rounded-[4px] text-[10px] leading-none"
+      : "h-3.75 rounded-[4px] text-[11px] leading-none"
     : size === "tile"
       ? "h-6 rounded-md text-[13px]"
       : dense
@@ -484,7 +484,7 @@ export function CountCells({
       {cells.map((cell, i) => (
         <span
           key={i}
-          className={`grid place-items-center font-bold tabular-nums transition-colors duration-800 ease-in-out ${cellSize} ${cellClass(cell.state)}`}
+          className={`grid place-items-center font-bold tabular-nums transition-colors duration-800 ease-in-out motion-reduce:transition-none ${cellSize} ${cellClass(cell.state)}`}
           style={cellStyle(cell, tone)}
         >
           {cell.state === "done"

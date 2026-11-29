@@ -4,6 +4,8 @@ import Link from "next/link";
 import type { LeagueInstance } from "@/app/interfaces/league";
 import { useLeagues } from "@/lib/leagues-context";
 import { getCountryFlag } from "@/lib/country-flags";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { StarIcon } from "@hugeicons/core-free-icons";
 
 interface LeagueTileProps {
   league: LeagueInstance;
@@ -72,12 +74,16 @@ export function LeagueTile({ league }: LeagueTileProps) {
             Archived
           </span>
         )}
-        {isStarred && <span>⭐</span>}
+        {isStarred && (
+          <HugeiconsIcon icon={StarIcon} size={16} className="text-foreground" aria-label="Starred" />
+        )}
       </div>
 
       {/* Star - card view, top-right corner */}
       {isStarred && (
-        <span className="absolute right-3 top-3  max-sm:hidden">⭐</span>
+        <span className="absolute top-3 right-3 max-sm:hidden">
+          <HugeiconsIcon icon={StarIcon} size={16} className="text-foreground" aria-label="Starred" />
+        </span>
       )}
     </Link>
   );

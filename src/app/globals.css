@@ -22,6 +22,25 @@
   --border: oklch(0.922 0 0);
   --input: oklch(1 0 0);
   --ring: oklch(0.5781 0.0946 242.3504);
+  /* Brand */
+  --primary-deep: oklch(0.3573 0.0934 246.74); /* key idea panels */
+  --primary-deep-foreground: oklch(1 0 0);
+  --secondary-bright: oklch(0.9121 0.1414 95.29); /* yellow hover, yellow on deep */
+  --brand-green: oklch(0.5727 0.1123 170.86); /* end of the brand gradient */
+
+  /* Scores and status */
+  --success: oklch(0.6198 0.1295 165.46); /* up, gaining, live pulse */
+  --success-strong: oklch(0.4828 0.1023 164.42); /* green text on light */
+  --live: oklch(0.7309 0.1949 146.8); /* live dot */
+  --subtle-foreground: oklch(0.4676 0 0); /* between foreground and muted */
+  --track: oklch(0.9581 0 0); /* bar tracks, table header lines */
+  --track-strong: oklch(0.8761 0 0); /* losing bars, outlined pills */
+
+  /* Third-party brand colours, used only for their own links */
+  --instagram-1: oklch(0.5042 0.1881 308.56);
+  --instagram-2: oklch(0.6322 0.248 28.28);
+  --instagram-3: oklch(0.8119 0.1478 71.76);
+
   --chart-1: oklch(0.5106 0.2301 276.9656);
   --chart-2: oklch(0.7038 0.123 182.5025);
   --chart-3: oklch(0.7686 0.1647 70.0804);
@@ -35,9 +54,8 @@
   --sidebar-accent-foreground: oklch(0.2478 0 0);
   --sidebar-border: oklch(0.2478 0 0);
   --sidebar-ring: oklch(0.5781 0.0946 242.3504);
-  --font-sans: Bricolage Grotesque, ui-sans-serif, sans-serif, system-ui;
-  --font-serif: DM Sans, sans-serif;
-  --font-mono: Space Mono, monospace;
+  /* Fonts are loaded by next/font in src/app/layout.tsx. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --radius: 1rem;
   --shadow-x: 0px;
   --shadow-y: 0px;
@@ -63,71 +81,65 @@
     0px 0px 0px 0px hsl(0 0% 10.1961% / 0.05),
     0px 8px 10px -1px hsl(0 0% 10.1961% / 0.05);
   --shadow-2xl: 0px 0px 0px 0px hsl(0 0% 10.1961% / 0.13);
+  /* Lifted cards on live score pages (DESIGN.md section 11, "Cards") */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.08);
   --tracking-normal: normal;
   --spacing: 0.25rem;
 }
 
-.dark {
-  --background: oklch(0.1822 0 0);
-  --foreground: oklch(0.9702 0 0);
-  --card: oklch(0.235 0 0);
-  --card-foreground: oklch(0.9702 0 0);
-  --popover: oklch(0.235 0 0);
-  --popover-foreground: oklch(0.9702 0 0);
-  --primary: oklch(0.5499 0.1708 259.3544);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.8868 0.1822 95.3305);
-  --secondary-foreground: oklch(0 0 0);
-  --muted: oklch(0.2478 0 0);
-  --muted-foreground: oklch(0.7572 0 0);
-  --accent: oklch(0.2478 0 0);
-  --accent-foreground: oklch(0.9791 0 0);
-  --destructive: oklch(0.5566 0.1942 33.2596);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.6368 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.5499 0.1708 259.3544);
-  --chart-1: oklch(0.6801 0.1583 276.9349);
-  --chart-2: oklch(0.7845 0.1325 181.912);
-  --chart-3: oklch(0.879 0.1534 91.6054);
-  --chart-4: oklch(0.7253 0.1752 349.7607);
-  --chart-5: oklch(0.8003 0.1821 151.711);
-  --sidebar: oklch(0.1822 0 0);
-  --sidebar-foreground: oklch(0.9702 0 0);
-  --sidebar-primary: oklch(0.5499 0.1708 259.3544);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.8868 0.1822 95.3305);
-  --sidebar-accent-foreground: oklch(0.2478 0 0);
-  --sidebar-border: oklch(0.6368 0 0);
-  --sidebar-ring: oklch(0.5499 0.1708 259.3544);
-  --font-sans: Bricolage Grotesque, ui-sans-serif, sans-serif, system-ui;
-  --font-serif: DM Sans, sans-serif;
-  --font-mono: Space Mono, monospace;
-  --radius: 1rem;
-  --shadow-x: 0px;
-  --shadow-y: 0px;
-  --shadow-blur: 0px;
-  --shadow-spread: 0px;
-  --shadow-opacity: 0.05;
-  --shadow-color: #1a1a1a;
-  --shadow-2xs: 0px 0px 0px 0px hsl(0 0% 10.1961% / 0.03);
-  --shadow-xs: 0px 0px 0px 0px hsl(0 0% 10.1961% / 0.03);
-  --shadow-sm:
-    0px 0px 0px 0px hsl(0 0% 10.1961% / 0.05),
-    0px 1px 2px -1px hsl(0 0% 10.1961% / 0.05);
-  --shadow:
-    0px 0px 0px 0px hsl(0 0% 10.1961% / 0.05),
-    0px 1px 2px -1px hsl(0 0% 10.1961% / 0.05);
-  --shadow-md:
-    0px 0px 0px 0px hsl(0 0% 10.1961% / 0.05),
-    0px 2px 4px -1px hsl(0 0% 10.1961% / 0.05);
-  --shadow-lg:
-    0px 0px 0px 0px hsl(0 0% 10.1961% / 0.05),
-    0px 4px 6px -1px hsl(0 0% 10.1961% / 0.05);
-  --shadow-xl:
-    0px 0px 0px 0px hsl(0 0% 10.1961% / 0.05),
-    0px 8px 10px -1px hsl(0 0% 10.1961% / 0.05);
-  --shadow-2xl: 0px 0px 0px 0px hsl(0 0% 10.1961% / 0.13);
+
+/*
+ * TV and live boards. Dark is the default; the board sets
+ * data-tv-theme="light" for the light theme. Components read these as
+ * bg-(--tv-page), text-(--tv-ink) and so on.
+ */
+:root,
+[data-tv-theme="dark"] {
+  --tv-page: #121212;
+  --tv-panel: #1e1e1e;
+  --tv-tile: #1a1a1a;
+  --tv-tile-active: #262626;
+  --tv-ink: #f5f5f5;
+  --tv-muted: #b0b0b0;
+  --tv-accent: #fdd700;
+  --tv-line: rgba(255, 255, 255, 0.05);
+  --tv-tile-line: rgba(255, 255, 255, 0.06);
+  --tv-active-line: rgba(253, 215, 0, 0.35);
+  --tv-active-row: rgba(253, 215, 0, 0.07);
+  --tv-track: rgba(255, 255, 255, 0.06);
+  --tv-track-strong: rgba(255, 255, 255, 0.12);
+  --tv-chip: rgba(255, 255, 255, 0.08);
+  --tv-round-bg: rgba(253, 215, 0, 0.18);
+  --tv-round-ink: #fdd700;
+  --tv-live-bg: rgba(0, 158, 115, 0.2);
+  --tv-live-ink: #7dda91;
+  /* Score colours on the dark board */
+  --tv-up: #7dda91;
+  --tv-down: #e87b86;
+  --tv-bar-loser: #3a3a3a;
+  --tv-bar-leading: #2da4fa;
+  --tv-bar-trailing: #5a7690;
+}
+
+[data-tv-theme="light"] {
+  --tv-page: #f2f0ea;
+  --tv-panel: #ffffff;
+  --tv-tile: #ffffff;
+  --tv-tile-active: #fffbe0;
+  --tv-ink: #212121;
+  --tv-muted: #5a5a5a;
+  --tv-accent: #8a6d00;
+  --tv-line: rgba(0, 0, 0, 0.06);
+  --tv-tile-line: rgba(0, 0, 0, 0.06);
+  --tv-active-line: rgba(214, 170, 0, 0.65);
+  --tv-active-row: rgba(253, 215, 0, 0.2);
+  --tv-track: rgba(0, 0, 0, 0.06);
+  --tv-track-strong: rgba(0, 0, 0, 0.1);
+  --tv-chip: rgba(0, 0, 0, 0.06);
+  --tv-round-bg: #fdd700;
+  --tv-round-ink: #212121;
+  --tv-live-bg: rgba(0, 158, 115, 0.14);
+  --tv-live-ink: #00704f;
 }
 
 @theme inline {
@@ -150,6 +162,16 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-deep-foreground: var(--primary-deep-foreground);
+  --color-secondary-bright: var(--secondary-bright);
+  --color-brand-green: var(--brand-green);
+  --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
+  --color-live: var(--live);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-track: var(--track);
+  --color-track-strong: var(--track-strong);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -165,18 +187,16 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --font-serif: var(--font-serif);
   --font-display: var(--font-bricolage);
 
   /* Live indicator dot used on cornhole live views. */
   --animate-dgpulse: dgpulse 1.6s ease-out infinite;
   @keyframes dgpulse {
     0% {
-      box-shadow: 0 0 0 0 rgba(0, 158, 115, 0.55);
+      box-shadow: 0 0 0 0 color-mix(in oklch, var(--success) 55%, transparent);
     }
     100% {
-      box-shadow: 0 0 0 10px rgba(0, 158, 115, 0);
+      box-shadow: 0 0 0 10px color-mix(in oklch, var(--success) 0%, transparent);
     }
   }
 
@@ -193,6 +213,7 @@
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
+  --shadow-card: var(--shadow-card);
 
   --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
   --tracking-tight: calc(var(--tracking-normal) - 0.025em);

@@ -31,9 +31,9 @@ export function DataSourceToggle({ className = "" }: { className?: string }) {
             className={`rounded-full px-2.5 py-1 tracking-wide uppercase transition-colors ${
               active
                 ? source === "dev"
-                  ? "bg-[#CC3311] text-white"
-                  : "bg-[#212121] text-white"
-                : "text-[#212121]/70 hover:text-[#212121]"
+                  ? "bg-destructive text-white"
+                  : "bg-foreground text-white"
+                : "text-foreground/70 hover:text-foreground"
             }`}
           >
             {source}
@@ -71,7 +71,7 @@ export function DevDataBanner() {
   }
 
   return (
-    <div className="bg-[#CC3311] px-4 py-2.5 text-sm text-white sm:px-8">
+    <div className="bg-destructive px-4 py-2.5 text-sm text-white sm:px-8">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <span className="font-bold tracking-wide">DEV DATABASE</span>
         {loading ? null : devUser ? (
@@ -89,7 +89,7 @@ export function DevDataBanner() {
               placeholder="Dev email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-8 w-48 bg-white text-[#212121]"
+              className="h-8 w-48 bg-white text-foreground"
             />
             <Input
               type="password"
@@ -98,7 +98,7 @@ export function DevDataBanner() {
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="h-8 w-36 bg-white text-[#212121]"
+              className="h-8 w-36 bg-white text-foreground"
             />
             <Button type="submit" size="sm" variant="secondary" disabled={busy}>
               {busy ? "Signing in…" : "Sign in"}
@@ -123,7 +123,7 @@ export function DevDataBadge() {
   const { dataSource, devUser, loading } = useAuth();
   if (dataSource !== "dev") return null;
   return (
-    <div className="fixed top-2 left-2 z-50 rounded-full bg-[#CC3311] px-3 py-1 text-xs font-bold tracking-wide text-white">
+    <div className="fixed top-2 left-2 z-50 rounded-full bg-destructive px-3 py-1 text-xs font-bold tracking-wide text-white">
       DEV DATA
       {!loading && !devUser && " · sign in to dev on the event page"}
     </div>

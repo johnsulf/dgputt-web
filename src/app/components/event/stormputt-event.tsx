@@ -137,11 +137,11 @@ function Standings({
 
   return (
     <section
-      className={`rounded-3xl bg-white px-4 pt-5.5 pb-3 sm:px-6 ${CARD_SHADOW}`}
+      className={`rounded-3xl bg-card px-4 pt-5.5 pb-3 sm:px-6 ${CARD_SHADOW}`}
     >
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="m-0 font-display text-2xl font-bold">Standings</h2>
-        <span className="text-xs text-[#8B8B8B]">Most hits, then hit %</span>
+        <span className="text-xs text-muted-foreground">Most hits, then hit %</span>
       </div>
 
       {divisions.length > 0 && (
@@ -160,20 +160,20 @@ function Standings({
       )}
 
       <div
-        className={`${STANDINGS_GRID} items-end border-b border-[#EFEFEF] py-2.5 text-xs font-semibold text-[#8B8B8B]`}
+        className={`${STANDINGS_GRID} items-end border-b border-track py-2.5 text-xs font-semibold text-muted-foreground`}
       >
         <span className="text-center">#</span>
         <span />
         <span>Player</span>
         <span className="hidden grid-cols-6 gap-1 text-center sm:grid">
           {distances.map((d) => (
-            <span key={d} className="text-[#212121]">
+            <span key={d} className="text-foreground">
               {d}
             </span>
           ))}
         </span>
         <span className="text-right">Hit%</span>
-        <span className="text-right text-[#212121]">Hits</span>
+        <span className="text-right text-foreground">Hits</span>
       </div>
 
       <LayoutGroup>
@@ -183,14 +183,17 @@ function Standings({
             layout
             layoutId={row.id}
             transition={rowLayoutTransition}
-            className={`${STANDINGS_GRID} items-center border-b border-[#F5F5F5] py-1.75 last:border-b-0`}
+            className={`${STANDINGS_GRID} items-center border-b border-muted py-1.75 last:border-b-0`}
           >
             <span className="text-center font-display text-base font-bold">
               {row.position}
             </span>
             <Movement value={row.movement} tone="light" />
             <span className="flex min-w-0 items-center gap-2">
-              <span className="min-w-0 text-[15px] leading-[1.2] font-semibold break-words">
+              <span
+                className="min-w-0 truncate text-[15px] leading-[1.2] font-semibold"
+                title={row.name}
+              >
                 {row.name}
               </span>
               {row.pdgaNumber && (
@@ -198,7 +201,7 @@ function Standings({
                   href={`https://www.pdga.com/player/${row.pdgaNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden shrink-0 rounded-full bg-linear-to-l from-[#008d6f] to-[#003F6A] px-2 py-0.5 text-[10px] font-semibold text-white sm:inline"
+                  className="hidden shrink-0 rounded-full bg-linear-to-l from-brand-green to-primary-deep px-2 py-0.5 text-[10px] font-semibold text-white sm:inline"
                 >
                   #{row.pdgaNumber}
                 </a>
@@ -210,8 +213,8 @@ function Standings({
                 return (
                   <span
                     key={i}
-                    className={`flex h-9.5 items-center justify-center rounded-[9px] border-2 text-sm leading-none font-bold tabular-nums transition-colors duration-800 ease-in-out ${
-                      current ? "border-[#009E73]" : "border-transparent"
+                    className={`flex h-9.5 items-center justify-center rounded-[9px] border-2 text-sm leading-none font-bold tabular-nums transition-colors duration-800 ease-in-out motion-reduce:transition-none ${
+                      current ? "border-success" : "border-transparent"
                     }`}
                     style={{ background: heatColour(rate ?? 0, "light") }}
                   >
@@ -220,7 +223,7 @@ function Standings({
                 );
               })}
             </span>
-            <span className="text-right text-sm text-[#5A5A5A] tabular-nums">
+            <span className="text-right text-sm text-subtle-foreground tabular-nums">
               {row.hitLabel}
             </span>
             <span className="text-right font-display text-[22px] font-bold tabular-nums">
@@ -231,14 +234,14 @@ function Standings({
       </LayoutGroup>
 
       {visible.length === 0 && (
-        <p className="py-10 text-center text-sm text-[#8B8B8B]">
+        <p className="py-10 text-center text-sm text-muted-foreground">
           No players yet.
         </p>
       )}
 
       {showCurrent && visible.length > 0 && (
-        <div className="hidden items-center gap-2 pt-3 pb-1.5 text-xs text-[#8B8B8B] sm:flex">
-          <span className="size-3.5 rounded border-2 border-[#009E73]" />
+        <div className="hidden items-center gap-2 pt-3 pb-1.5 text-xs text-muted-foreground sm:flex">
+          <span className="size-3.5 rounded border-2 border-success" />
           Distance being putted now
         </div>
       )}
@@ -358,13 +361,13 @@ function RoundColumn({
       </div>
 
       {focused && (
-        <p className="-mt-1 px-1 text-xs text-[#8B8B8B]">
+        <p className="-mt-1 px-1 text-xs text-muted-foreground">
           Showing players putting now and those who just finished.
         </p>
       )}
 
       <div
-        className={`${ROUND_GRID} px-4 text-[11px] font-semibold text-[#8B8B8B]`}
+        className={`${ROUND_GRID} px-4 text-[11px] font-semibold text-muted-foreground`}
       >
         <span>Player</span>
         <span className="grid grid-cols-6 gap-1 text-center">
@@ -387,7 +390,7 @@ function RoundColumn({
         ))}
         {focused && shown.length === 0 && (
           <p
-            className={`rounded-[14px] bg-white px-4 py-6 text-center text-sm text-[#8B8B8B] ${CARD_SHADOW}`}
+            className={`rounded-[14px] bg-card px-4 py-6 text-center text-sm text-muted-foreground ${CARD_SHADOW}`}
           >
             Nobody is putting right now.
           </p>
@@ -398,7 +401,7 @@ function RoundColumn({
         <button
           type="button"
           onClick={() => setShowAll((v) => !v)}
-          className="self-start px-1 py-1 text-sm font-semibold text-[#4280AD] hover:text-[#212121] hover:underline"
+          className="self-start px-1 py-1 text-sm font-semibold text-primary hover:text-foreground hover:underline"
         >
           {showAll
             ? "Show only putting and just finished"
@@ -415,12 +418,12 @@ function RoundCells({ progress }: { progress: RoundProgress }) {
       {progress.cells.map((cell, i) => (
         <span
           key={i}
-          className={`grid h-7 place-items-center rounded-[7px] text-[13px] font-bold tabular-nums transition-colors duration-800 ease-in-out ${
+          className={`grid h-7 place-items-center rounded-[7px] text-[13px] font-bold tabular-nums transition-colors duration-800 ease-in-out motion-reduce:transition-none ${
             cell.state === "current"
-              ? "bg-[#009E73] text-white"
+              ? "bg-success text-white"
               : cell.state === "todo"
-                ? "bg-[#F1F1F1]"
-                : "text-[#212121]"
+                ? "bg-track"
+                : "text-foreground"
           }`}
           style={
             cell.state === "done"
@@ -455,16 +458,17 @@ function RoundCard({
   members?: { name: string; progress: RoundProgress }[];
 }) {
   const notStarted = progress.status === "not-started";
-  const ink = notStarted ? "text-[#8B8B8B]" : "text-[#212121]";
+  const ink = notStarted ? "text-muted-foreground" : "text-foreground";
 
   if (members) {
     return (
       <div
-        className={`flex flex-col gap-2 rounded-[14px] bg-white px-4 py-2.5 ${CARD_SHADOW}`}
+        className={`flex flex-col gap-2 rounded-[14px] bg-card px-4 py-2.5 ${CARD_SHADOW}`}
       >
         <div className="flex items-baseline gap-2">
           <span
-            className={`min-w-0 flex-1 text-[15px] leading-[1.2] font-semibold break-words ${ink}`}
+            className={`min-w-0 flex-1 truncate text-[15px] leading-[1.2] font-semibold ${ink}`}
+            title={name}
           >
             {name}
           </span>
@@ -477,7 +481,7 @@ function RoundCard({
         </div>
         {members.map((m, i) => (
           <div key={i} className="flex flex-col gap-1">
-            <span className="text-xs font-semibold text-[#5A5A5A]">
+            <span className="text-xs font-semibold text-subtle-foreground">
               {m.name}
             </span>
             <RoundCells progress={m.progress} />
@@ -489,11 +493,12 @@ function RoundCard({
 
   return (
     <div
-      className={`${ROUND_GRID} items-center rounded-[14px] bg-white px-4 py-2 ${CARD_SHADOW}`}
+      className={`${ROUND_GRID} items-center rounded-[14px] bg-card px-4 py-2 ${CARD_SHADOW}`}
     >
       <span className="flex min-w-0 flex-col gap-0.5">
         <span
-          className={`text-[15px] leading-[1.2] font-semibold break-words ${ink}`}
+          className={`min-w-0 truncate text-[15px] leading-[1.2] font-semibold ${ink}`}
+          title={name}
         >
           {name}
         </span>
@@ -520,10 +525,10 @@ function RegisteredPlayers({ event }: { event: LeagueEvent }) {
 
   return (
     <section
-      className={`rounded-3xl bg-white px-4 py-5 sm:px-6 ${CARD_SHADOW}`}
+      className={`rounded-3xl bg-card px-4 py-5 sm:px-6 ${CARD_SHADOW}`}
     >
       <h2 className="mb-4 font-display text-2xl font-bold">
-        Registered Players
+        Registered players
       </h2>
       <Table>
         <TableHeader>

@@ -23,7 +23,7 @@ export function EventCard({
   const bgClass = {
     default: "bg-card",
     highlight: "bg-primary/10 border-primary/30",
-    ongoing: "bg-green-500/10 border-green-500/30",
+    ongoing: "bg-success/10 border-success/30",
     incomplete: "bg-destructive/10 border-destructive/30",
   }[variant];
 
@@ -37,7 +37,7 @@ export function EventCard({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="font-semibold">{event.title || "Untitled Event"}</p>
+            <p className="font-semibold">{event.title || "Untitled event"}</p>
 
             {event.date && (
               <p className="mt-0.5 text-sm text-muted-foreground">
@@ -76,13 +76,13 @@ export function EventCard({
           )}
 
           {event.finished && (
-            <Badge variant="outline" className="text-xs">
+            <Badge className="border-transparent bg-track text-xs text-subtle-foreground">
               Finished
             </Badge>
           )}
 
           {!event.finished && (event.currentRound ?? 0) > 0 && (
-            <Badge className="text-xs bg-green-500/20 text-green-700 border-green-500/30">
+            <Badge className="text-xs bg-success/14 text-success-strong border-success/30">
               Round {event.currentRound}
               {event.rounds ? ` / ${event.rounds}` : ""}
             </Badge>

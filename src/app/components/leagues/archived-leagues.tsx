@@ -28,7 +28,7 @@ export function ArchivedLeagues() {
     <Accordion>
       <AccordionItem value="archived">
         <AccordionTrigger>
-          <h2>Archived Leagues ({filtered.length})</h2>
+          <h2>Archived leagues ({filtered.length})</h2>
         </AccordionTrigger>
         <AccordionContent>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">

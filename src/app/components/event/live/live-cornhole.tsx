@@ -108,7 +108,7 @@ export function LiveCornholeBoard({ event }: { event: LeagueEvent }) {
           }}
         >
           {matches.length === 0 && (
-            <div className="col-span-2 flex items-center justify-center text-[#8B8B8B]">
+            <div className="col-span-2 flex items-center justify-center text-muted-foreground">
               Waiting for the first round.
             </div>
           )}
@@ -117,7 +117,7 @@ export function LiveCornholeBoard({ event }: { event: LeagueEvent }) {
             return (
               <div
                 key={match.key}
-                className={`flex min-h-0 flex-col justify-between gap-2 rounded-[14px] border px-4 pt-2.5 pb-3 transition-colors duration-200 ${
+                className={`flex min-h-0 flex-col justify-between gap-2 rounded-[14px] border px-4 pt-2.5 pb-3 transition-colors duration-200 motion-reduce:transition-none ${
                   live
                     ? "border-(--tv-active-line) bg-(--tv-tile-active)"
                     : "border-(--tv-tile-line) bg-(--tv-tile)"
@@ -147,14 +147,14 @@ export function LiveCornholeBoard({ event }: { event: LeagueEvent }) {
 
         <div className="flex min-h-0 flex-col overflow-hidden rounded-[14px] bg-(--tv-panel) px-3.5 py-1.5">
           <div
-            className={`${standingsGrid} py-1.5 text-[11px] font-semibold tracking-[.05em] text-(--tv-muted) uppercase`}
+            className={`${standingsGrid} py-1.5 text-xs font-semibold text-(--tv-muted)`}
           >
             <span>#</span>
             <span />
             <span>{topOnly ? `Player · top ${STANDINGS_MAX}` : "Player"}</span>
             <span className="text-center">Match</span>
             <span className="text-right">Hit%</span>
-            <span className="text-right text-(--tv-ink)">W</span>
+            <span className="text-right text-(--tv-ink)">Wins</span>
             {bracket && <span className="text-right">Out</span>}
           </div>
           <div className="flex min-h-0 flex-1 flex-col">
@@ -175,7 +175,10 @@ export function LiveCornholeBoard({ event }: { event: LeagueEvent }) {
                     {row.position}
                   </span>
                   <Movement value={row.movement} tone={tone} />
-                  <span className="min-w-0 text-[15px] leading-[1.15] font-semibold break-words">
+                  <span
+                    className="min-w-0 truncate text-[15px] leading-[1.15] font-semibold"
+                    title={row.name}
+                  >
                     {row.name}
                   </span>
                   <NowScore

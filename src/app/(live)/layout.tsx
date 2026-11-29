@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DevDataBadge } from "@/app/components/layout/data-source";
 
 export const metadata: Metadata = {
+  title: "Live board - dgputt",
   robots: { index: false, follow: true },
 };
 
@@ -11,7 +12,7 @@ export default function LiveLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="min-h-dvh bg-zinc-950 text-zinc-100">
+    <div className="min-h-dvh bg-(--tv-page) text-(--tv-ink)">
       {children}
       <DevDataBadge />
     </div>

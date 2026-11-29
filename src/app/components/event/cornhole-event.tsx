@@ -73,7 +73,7 @@ export function CornholeEvent({
     isBracket(event)
       ? "Bracket"
       : event.rounds
-        ? `Swiss · ${event.rounds} rounds`
+        ? `Swiss · ${event.rounds} round${event.rounds === 1 ? "" : "s"}`
         : "Swiss",
     ...(event.playerMode && event.playerMode !== "singles"
       ? [playerModeLabel(event.playerMode)]
@@ -163,11 +163,11 @@ function Standings({
 
   return (
     <section
-      className={`rounded-3xl bg-white px-4 pt-5.5 pb-3 sm:px-6 ${CARD_SHADOW}`}
+      className={`rounded-3xl bg-card px-4 pt-5.5 pb-3 sm:px-6 ${CARD_SHADOW}`}
     >
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="m-0 font-display text-2xl font-bold">Standings</h2>
-        <span className="text-xs text-[#8B8B8B]">
+        <span className="text-xs text-muted-foreground">
           Wins, then hit %, then opponents&apos; strength
         </span>
       </div>
@@ -188,14 +188,14 @@ function Standings({
       )}
 
       <div
-        className={`${grid} items-end border-b border-[#EFEFEF] py-2.5 text-xs font-semibold text-[#8B8B8B]`}
+        className={`${grid} items-end border-b border-track py-2.5 text-xs font-semibold text-muted-foreground`}
       >
         <span className="text-center">#</span>
         <span />
         <span>Player</span>
         {showNow && <span className="text-center">Match</span>}
         <span className="hidden text-right sm:block">Hit%</span>
-        <span className="text-right text-[#212121]">Wins</span>
+        <span className="text-right text-foreground">Wins</span>
         {bracket && <span className="text-right">Out</span>}
       </div>
 
@@ -206,14 +206,17 @@ function Standings({
             layout
             layoutId={row.id}
             transition={rowLayoutTransition}
-            className={`${grid} items-center border-b border-[#F5F5F5] py-2 last:border-b-0`}
+            className={`${grid} items-center border-b border-muted py-2 last:border-b-0`}
           >
             <span className="text-center font-display text-base font-bold">
               {row.position}
             </span>
             <Movement value={row.movement} tone="light" />
             <span className="flex min-w-0 items-center gap-2">
-              <span className="min-w-0 text-[15px] leading-[1.2] font-semibold break-words">
+              <span
+                className="min-w-0 truncate text-[15px] leading-[1.2] font-semibold"
+                title={row.name}
+              >
                 {row.name}
               </span>
               {row.pdgaNumber && (
@@ -221,7 +224,7 @@ function Standings({
                   href={`https://www.pdga.com/player/${row.pdgaNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden shrink-0 rounded-full bg-linear-to-l from-[#008d6f] to-[#003F6A] px-2 py-0.5 text-[10px] font-semibold text-white sm:inline"
+                  className="hidden shrink-0 rounded-full bg-linear-to-l from-brand-green to-primary-deep px-2 py-0.5 text-[10px] font-semibold text-white sm:inline"
                 >
                   #{row.pdgaNumber}
                 </a>
@@ -235,7 +238,7 @@ function Standings({
                 className="text-[13px]"
               />
             )}
-            <span className="hidden text-right text-sm text-[#5A5A5A] tabular-nums sm:block">
+            <span className="hidden text-right text-sm text-subtle-foreground tabular-nums sm:block">
               {row.hitLabel}
             </span>
             <span className="text-right font-display text-[22px] font-bold tabular-nums">
@@ -247,7 +250,7 @@ function Standings({
       </LayoutGroup>
 
       {visible.length === 0 && (
-        <p className="py-10 text-center text-sm text-[#8B8B8B]">
+        <p className="py-10 text-center text-sm text-muted-foreground">
           No players yet.
         </p>
       )}
@@ -300,7 +303,7 @@ function RoundMatches({
 
       {matches.length === 0 ? (
         <p
-          className={`rounded-[20px] bg-white py-10 text-center text-sm text-[#8B8B8B] ${CARD_SHADOW}`}
+          className={`rounded-[20px] bg-card py-10 text-center text-sm text-muted-foreground ${CARD_SHADOW}`}
         >
           No matches in this round yet.
         </p>
@@ -308,9 +311,9 @@ function RoundMatches({
         matches.map((match) => (
           <div
             key={match.key}
-            className={`flex flex-col gap-2.5 rounded-[20px] bg-white px-4.5 pt-3.5 pb-4 ${CARD_SHADOW}`}
+            className={`flex flex-col gap-2.5 rounded-[20px] bg-card px-4.5 pt-3.5 pb-4 ${CARD_SHADOW}`}
           >
-            <div className="flex items-center gap-2.5 text-xs text-[#8B8B8B]">
+            <div className="flex items-center gap-2.5 text-xs text-muted-foreground">
               <span className="font-semibold">Match {match.label}</span>
               {match.progress && <span>{match.progress}</span>}
               <MatchStatusPill match={match} tone="light" />
@@ -327,10 +330,10 @@ function RegisteredPlayers({ event }: { event: LeagueEvent }) {
   const players = Object.entries(event.players ?? {});
   return (
     <section
-      className={`rounded-3xl bg-white px-4 py-5 sm:px-6 ${CARD_SHADOW}`}
+      className={`rounded-3xl bg-card px-4 py-5 sm:px-6 ${CARD_SHADOW}`}
     >
       <h2 className="mb-4 font-display text-2xl font-bold">
-        Registered Players
+        Registered players
       </h2>
       <Table>
         <TableHeader>
