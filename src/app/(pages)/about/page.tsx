@@ -515,7 +515,7 @@ export default function AboutPage() {
                   <TableCell>{f.feature}</TableCell>
                   <TableCell className="text-center">
                     {f.free ? (
-                      <span className="text-green-600 dark:text-green-400">
+                      <span className="text-success-strong">
                         ✓
                       </span>
                     ) : (
@@ -524,7 +524,7 @@ export default function AboutPage() {
                   </TableCell>
                   <TableCell className="text-center">
                     {f.paid ? (
-                      <span className="text-green-600 dark:text-green-400">
+                      <span className="text-success-strong">
                         ✓
                       </span>
                     ) : (

@@ -83,9 +83,9 @@ export function LiveStationsBoard({ event }: { event: LeagueEvent }) {
     <span
       className={`grid text-center ${
         wrapped
-          ? "gap-x-0.5 text-[10px] leading-[1.3]"
+          ? "gap-x-0.5 text-[11px] leading-[1.3]"
           : n > ROOMY_STRIP_MAX
-            ? "gap-0.5 text-[10px]"
+            ? "gap-0.5 text-[11px]"
             : "gap-0.75"
       }`}
       style={{ gridTemplateColumns: `repeat(${perLine}, minmax(0, 1fr))` }}
@@ -129,7 +129,7 @@ export function LiveStationsBoard({ event }: { event: LeagueEvent }) {
             <div className="ml-auto flex w-65 shrink-0 flex-col gap-1.5">
               <div className="flex justify-end gap-3.5 text-xs font-semibold text-(--tv-muted)">
                 <span className="flex items-center gap-1.5">
-                  <span className="size-2 rounded-[2px] bg-[#38C757]" />
+                  <span className="size-2 rounded-[2px] bg-live" />
                   {roundStats.playing} putting
                 </span>
                 <span className="flex items-center gap-1.5">
@@ -193,7 +193,7 @@ function StationStrip({ stations }: { stations: StationInfo[] }) {
             <PointsPill
               points={s.points}
               tone={tone}
-              className="px-1.25 text-[10px]"
+              className="px-1.25 text-[11px]"
             />
           </div>
         ))}
@@ -242,7 +242,7 @@ function StationStrip({ stations }: { stations: StationInfo[] }) {
               <PointsPill
                 points={s.points}
                 tone={tone}
-                className="ml-auto px-1.25 text-[10px]"
+                className="ml-auto px-1.25 text-[11px]"
               />
             </span>
           </div>

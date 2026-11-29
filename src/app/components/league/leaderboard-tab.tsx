@@ -54,7 +54,12 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { InformationCircleIcon } from "@hugeicons/core-free-icons";
+import {
+  ArrowDown01Icon,
+  ArrowUp01Icon,
+  ArrowUpDownIcon,
+  InformationCircleIcon,
+} from "@hugeicons/core-free-icons";
 
 interface LeaderboardTabProps {
   league: LeagueInstance;
@@ -70,6 +75,13 @@ function matchesSearch(name: string, search: string): boolean {
 function formatPct(fraction: number): string {
   return fraction < 0 ? "-" : `${Math.round(fraction * 100)}%`;
 }
+
+/**
+ * Columns every screen shows. On phones the table keeps only these plus the
+ * column it is sorted by first (the deciding number), so it never needs to
+ * scroll sideways.
+ */
+const PHONE_COLUMNS = new Set(["position", "name", "hitPct"]);
 
 /** Ranked table: the rows arrive best first, the # column keeps that rank. */
 function RankedTable<T extends { position: number; name: string }>({
@@ -104,35 +116,39 @@ function RankedTable<T extends { position: number; name: string }>({
             {headerGroup.headers.map((header) => {
               const canSort = header.column.getCanSort();
               const sortState = header.column.getIsSorted();
-              const isCentered = header.id !== "name";
               return (
                 <TableHead
                   key={header.id}
-                  className={
+                  className={`${columnClass(header.id, initialSort)} ${
                     header.id === "position"
-                      ? "w-10 text-center"
+                      ? "w-10"
                       : header.id === "name"
-                        ? undefined
-                        : "w-16 text-center"
-                  }
+                        ? ""
+                        : "w-16"
+                  }`}
                 >
                   {header.isPlaceholder ? null : canSort ? (
                     <button
                       type="button"
-                      className={`inline-flex items-center gap-1 ${isCentered ? "mx-auto" : ""}`}
+                      className="ml-auto inline-flex items-center gap-1"
                       onClick={header.column.getToggleSortingHandler()}
                     >
                       {flexRender(
                         header.column.columnDef.header,
                         header.getContext(),
                       )}
-                      <span className="text-xs text-muted-foreground">
-                        {sortState === "asc"
-                          ? "▲"
-                          : sortState === "desc"
-                            ? "▼"
-                            : "↕"}
-                      </span>
+                      <HugeiconsIcon
+                        icon={
+                          sortState === "asc"
+                            ? ArrowUp01Icon
+                            : sortState === "desc"
+                              ? ArrowDown01Icon
+                              : ArrowUpDownIcon
+                        }
+                        size={14}
+                        className="text-muted-foreground"
+                        aria-hidden
+                      />
                     </button>
                   ) : (
                     flexRender(
@@ -152,9 +168,7 @@ function RankedTable<T extends { position: number; name: string }>({
             {row.getVisibleCells().map((cell) => (
               <TableCell
                 key={cell.id}
-                className={
-                  cell.column.id !== "name" ? "text-center" : undefined
-                }
+                className={columnClass(cell.column.id, initialSort)}
               >
                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
               </TableCell>
@@ -177,6 +191,15 @@ function RankedTable<T extends { position: number; name: string }>({
   );
 }
 
+/** Alignment and phone visibility for a column. */
+function columnClass(id: string, decidingId: string): string {
+  const align =
+    id === "name" ? "" : id === "position" ? "text-center" : "text-right";
+  const phone =
+    PHONE_COLUMNS.has(id) || id === decidingId ? "" : "hidden sm:table-cell";
+  return `${align} tabular-nums ${phone}`;
+}
+
 const positionColumn = <T extends { position: number }>(): ColumnDef<T> => ({
   accessorKey: "position",
   header: "#",
@@ -190,7 +213,14 @@ const nameColumn = <T extends { name: string }>(): ColumnDef<T> => ({
   accessorKey: "name",
   header: "Player",
   enableSorting: false,
-  cell: ({ row }) => <span className="font-medium">{row.original.name}</span>,
+  cell: ({ row }) => (
+    <span
+      className="block max-w-40 truncate font-medium sm:max-w-none"
+      title={row.original.name}
+    >
+      {row.original.name}
+    </span>
+  ),
 });
 
 function FormatDropdown({
@@ -282,9 +312,9 @@ const standingsColumns: ColumnDef<StandingsRow>[] = [
   positionColumn<StandingsRow>(),
   nameColumn<StandingsRow>(),
   { accessorKey: "events", header: "Events", enableSorting: true },
-  { accessorKey: "wins", header: "🥇", enableSorting: true },
-  { accessorKey: "seconds", header: "🥈", enableSorting: true },
-  { accessorKey: "thirds", header: "🥉", enableSorting: true },
+  { accessorKey: "wins", header: "1st", enableSorting: true },
+  { accessorKey: "seconds", header: "2nd", enableSorting: true },
+  { accessorKey: "thirds", header: "3rd", enableSorting: true },
   {
     accessorKey: "hitPct",
     header: "Hit %",
@@ -296,7 +326,7 @@ const standingsColumns: ColumnDef<StandingsRow>[] = [
     header: "Points",
     enableSorting: true,
     cell: ({ row }) => (
-      <span className="font-semibold">{row.original.points}</span>
+      <span className="font-display font-bold">{row.original.points}</span>
     ),
   },
 ];
@@ -350,14 +380,14 @@ function StandingsView({
         {formats.length > 0 && (
           <FormatDropdown
             label={
-              formatFilter ? scoreFormatLabel(formatFilter) : "All Formats"
+              formatFilter ? scoreFormatLabel(formatFilter) : "All formats"
             }
             value={formatFilter ?? "all"}
             onChange={(v) =>
               setPickedFormat(v === "all" ? null : (v as ScoreFormat))
             }
             options={[
-              { value: "all", label: "All Formats" },
+              { value: "all", label: "All formats" },
               ...formats.map((f) => ({ value: f, label: scoreFormatLabel(f) })),
             ]}
           />
@@ -365,11 +395,11 @@ function StandingsView({
         <div className="ml-auto flex items-center gap-2">
           <Badge variant="outline" className="text-xs">
             {counting == null
-              ? `All ${total} events count`
+              ? `All ${total} event${total === 1 ? "" : "s"} count${total === 1 ? "s" : ""}`
               : `Best ${counting} of ${total} events`}
           </Badge>
           <InfoDialog
-            title="Point System"
+            title="Point system"
             description={`Points are awarded by placement in each event${
               counting == null
                 ? ". Every event counts."
@@ -430,7 +460,7 @@ const cornholeColumns: ColumnDef<CornholeTableRow>[] = [
     header: "Won",
     enableSorting: true,
     cell: ({ row }) => (
-      <span className="font-semibold">{row.original.won}</span>
+      <span className="font-display font-bold">{row.original.won}</span>
     ),
   },
   { accessorKey: "lost", header: "Lost", enableSorting: true },
@@ -504,7 +534,7 @@ function ScoresView({ league, seasonFilter, search, modeToggle }: ViewProps) {
         header: `Best ${counting}`,
         enableSorting: true,
         cell: ({ row }) => (
-          <span className="font-semibold">{row.original.bestHits}</span>
+          <span className="font-display font-bold">{row.original.bestHits}</span>
         ),
       });
     }
@@ -548,7 +578,7 @@ function ScoresView({ league, seasonFilter, search, modeToggle }: ViewProps) {
           {!cornhole && (
             <Badge variant="outline" className="text-xs">
               {counting == null
-                ? `All ${totalRounds} rounds count`
+                ? `All ${totalRounds} round${totalRounds === 1 ? "" : "s"} count${totalRounds === 1 ? "s" : ""}`
                 : `Best ${counting} of ${totalRounds} rounds`}
             </Badge>
           )}

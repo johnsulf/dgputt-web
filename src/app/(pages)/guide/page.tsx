@@ -207,10 +207,10 @@ function FormatPicker({ items }: { items: GuideItem[] }) {
           : [];
         return (
           <TabsContent key={name} value={name} keepMounted className="space-y-4 rounded-2xl border bg-card p-4 text-base focus-visible:ring-2 focus-visible:ring-ring sm:p-6">
-            <div className="grid items-center gap-4 rounded-xl bg-[#092b46] p-4 text-white sm:grid-cols-[1fr_1fr] sm:p-5">
+            <div className="grid items-center gap-4 rounded-xl bg-primary-deep p-4 text-primary-deep-foreground sm:grid-cols-[1fr_1fr] sm:p-5">
               <div>
-                <p className="font-display text-3xl font-bold text-[#ffda33]">{headline}</p>
-                <p className="text-slate-100">{label}</p>
+                <p className="font-display text-3xl font-bold text-secondary-bright">{headline}</p>
+                <p className="text-primary-deep-foreground/90">{label}</p>
               </div>
               <p className="font-semibold sm:justify-self-end sm:text-right">{use}</p>
             </div>
@@ -247,7 +247,7 @@ function EventDayGuide({ items }: { items: GuideItem[] }) {
       <GuideTabList label="Event day stages" names={eventStages.map(({ name }) => name)} />
       {eventStages.map(({ name, actions, details }) => (
         <TabsContent key={name} value={name} keepMounted className="space-y-3 text-base focus-visible:ring-2 focus-visible:ring-ring">
-          <ol className="grid gap-3 rounded-2xl bg-[#092b46] p-4 text-white sm:grid-cols-3 sm:p-5">
+          <ol className="grid gap-3 rounded-2xl bg-primary-deep p-4 text-primary-deep-foreground sm:grid-cols-3 sm:p-5">
             {actions.map((action, index) => (
               <li key={action} className="flex items-center gap-3 font-medium sm:items-start">
                 <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-secondary text-sm font-bold text-secondary-foreground">
@@ -266,9 +266,9 @@ function EventDayGuide({ items }: { items: GuideItem[] }) {
 
 function RatingOverview() {
   return (
-    <dl className="w-fit rounded-2xl bg-[#092b46] px-6 py-4 text-white">
-      <dt className="font-semibold text-slate-100">Starting rating</dt>
-      <dd className="mt-1 font-display text-4xl font-bold text-[#ffda33]">1500</dd>
+    <dl className="w-fit rounded-2xl bg-primary-deep px-6 py-4 text-primary-deep-foreground">
+      <dt className="font-semibold text-primary-deep-foreground/90">Starting rating</dt>
+      <dd className="mt-1 font-display text-4xl font-bold text-secondary-bright">1500</dd>
     </dl>
   );
 }
@@ -364,7 +364,7 @@ function ReferenceSection({ section }: { section: GuideSection }) {
       {section.intro && <p>{section.intro}</p>}
       {section.id === "ratings" && <RatingOverview />}
       {section.id === "players" && (
-        <Link href="/guide/players" className="inline-flex min-h-11 items-center rounded-xl bg-secondary px-4 py-2 font-semibold text-secondary-foreground hover:bg-[#ffe16a]">
+        <Link href="/guide/players" className="inline-flex min-h-11 items-center rounded-xl bg-secondary px-4 py-2 font-semibold text-secondary-foreground hover:bg-secondary-bright">
           Read the player guide
         </Link>
       )}
@@ -439,7 +439,7 @@ export default function GuidePage() {
                 width={1320}
                 height={2868}
                 loading="eager"
-                className="h-auto w-28 rounded-2xl border-2 border-[#172b39] md:w-32"
+                className="h-auto w-28 rounded-2xl border-2 border-foreground md:w-32"
               />
             </ScreenshotPreview>
             <figcaption className="text-center text-sm text-foreground/70">
@@ -505,7 +505,7 @@ function WebGuide() {
 
   return (
     <section id="web" aria-labelledby="web-heading" className="scroll-mt-8 space-y-8">
-      <div className="rounded-3xl bg-[#092b46] p-5 text-white sm:p-8">
+      <div className="rounded-3xl bg-primary-deep p-5 text-primary-deep-foreground sm:p-8">
         <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-start">
           <div className="space-y-2">
             <h2 id="web-heading" className="m-0 text-white">dgputt Web</h2>
@@ -514,7 +514,7 @@ function WebGuide() {
               season, or put the live leaderboard on a screen at your venue.
             </p>
           </div>
-          <Link href="/leagues" className="inline-flex min-h-11 w-fit items-center rounded-xl bg-secondary px-4 py-2 font-semibold text-secondary-foreground hover:bg-[#ffe16a]">
+          <Link href="/leagues" className="inline-flex min-h-11 w-fit items-center rounded-xl bg-secondary px-4 py-2 font-semibold text-secondary-foreground hover:bg-secondary-bright">
             Browse leagues
           </Link>
         </div>
@@ -529,7 +529,7 @@ function WebGuide() {
         <h3 id="web-results" className="scroll-mt-8 font-display text-xl font-bold">Find event results</h3>
         <p>
           Open your league and choose <strong>Events</strong>. Select an ongoing
-          event to follow live scores, or look under <strong>Finished Events</strong>{" "}
+          event to follow live scores, or look under <strong>Finished events</strong>{" "}
           for past results. If your league uses seasons, select the season you
           want first.
         </p>

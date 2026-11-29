@@ -46,7 +46,7 @@ export default function Home() {
             width={960}
             height={2087}
             loading="eager"
-            className="h-auto w-32 rounded-2xl border-2 border-[#172b39] sm:w-36 md:w-40"
+            className="h-auto w-32 rounded-2xl border-2 border-foreground sm:w-36 md:w-40"
           />
         </ScreenshotPreview>
       </section>
@@ -88,16 +88,18 @@ export default function Home() {
       <section className="flex flex-wrap items-center gap-x-5 gap-y-4 rounded-3xl border bg-card p-5 sm:p-7">
         <Image src="/images/rund_k.png" alt="" width={56} height={56} className="size-14 shrink-0" />
         <div className="min-w-0 flex-1 basis-52 space-y-1">
-          <h2 className="text-xl">Featured on Kastkultur</h2>
-          <p className="text-foreground/80">Find the dgputt collection at Scandinavia’s disc golf shop.</p>
+          <h2 className="text-xl tracking-tight text-balance">Get your dgputt merch</h2>
+          <p className="text-pretty text-foreground/80">
+            Find dgputt jerseys, caps and more at Kastkultur.
+          </p>
         </div>
         <a
-          href="https://www.kastkultur.com/dgputt"
+          href="https://www.kastkultur.com/dgputt/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-primary"
+          className="inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          Visit Kastkultur
+          Shop the collection
         </a>
       </section>
     </div>

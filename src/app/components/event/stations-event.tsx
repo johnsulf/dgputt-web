@@ -126,7 +126,7 @@ export function StationsEvent({
       {!hasStarted ? (
         <RegisteredPlayers event={event} />
       ) : stations.length === 0 ? (
-        <p className="py-8 text-center text-[#8B8B8B]">
+        <p className="py-8 text-center text-muted-foreground">
           No stations configured for this event.
         </p>
       ) : (
@@ -178,12 +178,12 @@ function StationStrip({
         return compact ? (
           <div
             key={s.number}
-            className={`flex min-w-0 flex-col gap-1 rounded-[14px] bg-white p-2.5 ${CARD_SHADOW}`}
+            className={`flex min-w-0 flex-col gap-1 rounded-[14px] bg-card p-2.5 ${CARD_SHADOW}`}
           >
             <div className="min-h-8.5 font-display text-sm leading-[1.2] font-bold text-balance">
               {s.description}
             </div>
-            <div className="flex items-center justify-between gap-1 text-[11px] text-[#8B8B8B]">
+            <div className="flex items-center justify-between gap-1 text-[11px] text-muted-foreground">
               <span className="truncate">{s.number}</span>
               <PointsPill
                 points={s.points}
@@ -191,19 +191,19 @@ function StationStrip({
                 className="px-1.75 py-px text-[11px]"
               />
             </div>
-            <div className="text-[11px] whitespace-nowrap text-[#8B8B8B]">
-              {[s.distance, `${s.putts} putts`].filter(Boolean).join(" · ")}
+            <div className="text-[11px] whitespace-nowrap text-muted-foreground">
+              {[s.distance, `${s.putts} putt${s.putts === 1 ? "" : "s"}`].filter(Boolean).join(" · ")}
             </div>
           </div>
         ) : (
           <div
             key={s.number}
-            className={`flex min-w-0 flex-col gap-1.5 rounded-2xl bg-white px-3.5 py-3 ${CARD_SHADOW}`}
+            className={`flex min-w-0 flex-col gap-1.5 rounded-2xl bg-card px-3.5 py-3 ${CARD_SHADOW}`}
           >
             <div className="font-display text-[17px] leading-[1.2] font-bold text-balance">
               {s.description}
             </div>
-            <div className="flex items-center justify-between gap-1.5 text-xs text-[#8B8B8B]">
+            <div className="flex items-center justify-between gap-1.5 text-xs text-muted-foreground">
               <span className="truncate">
                 {meta} · {s.putts} putts
               </span>
@@ -260,7 +260,7 @@ function Standings({
 
   return (
     <section
-      className={`rounded-3xl bg-white px-4 pt-5.5 pb-3 sm:px-6 ${CARD_SHADOW}`}
+      className={`rounded-3xl bg-card px-4 pt-5.5 pb-3 sm:px-6 ${CARD_SHADOW}`}
       style={trackStyle}
     >
       <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -279,24 +279,24 @@ function Standings({
             ))}
           </div>
         )}
-        <span className="ml-auto text-xs text-[#8B8B8B]">
+        <span className="ml-auto text-xs text-muted-foreground">
           Most points, then hit %
         </span>
       </div>
 
       <div
-        className={`${STANDINGS_GRID} items-end border-b border-[#EFEFEF] py-2.5 text-xs font-semibold text-[#8B8B8B]`}
+        className={`${STANDINGS_GRID} items-end border-b border-track py-2.5 text-xs font-semibold text-muted-foreground`}
       >
         <span className="text-center">#</span>
         <span />
         <span>Player</span>
         <span className="hidden gap-1 text-center sm:grid" style={cols}>
           {stations.map((s) => (
-            <span key={s.number} className="text-[#212121]">
+            <span key={s.number} className="text-foreground">
               {s.number}
               <span
                 className={`block text-[10px] font-semibold ${
-                  s.points >= 3 ? "text-[#212121]" : "text-[#5A5A5A]"
+                  s.points >= 3 ? "text-foreground" : "text-subtle-foreground"
                 }`}
               >
                 {s.points !== 1 ? `×${s.points}` : " "}
@@ -305,7 +305,7 @@ function Standings({
           ))}
         </span>
         <span className="text-right">Hit%</span>
-        <span className="text-right text-[#212121]">Score</span>
+        <span className="text-right text-foreground">Score</span>
       </div>
 
       <LayoutGroup>
@@ -315,7 +315,7 @@ function Standings({
             layout
             layoutId={row.id}
             transition={rowLayoutTransition}
-            className={`${STANDINGS_GRID} items-center border-b border-[#F5F5F5] last:border-b-0 ${
+            className={`${STANDINGS_GRID} items-center border-b border-muted last:border-b-0 ${
               compact ? "py-1.5" : "py-1.75"
             }`}
           >
@@ -324,7 +324,10 @@ function Standings({
             </span>
             <Movement value={row.movement} tone="light" />
             <span className="flex min-w-0 items-center gap-2">
-              <span className="min-w-0 text-[15px] leading-[1.2] font-semibold break-words">
+              <span
+                className="min-w-0 truncate text-[15px] leading-[1.2] font-semibold"
+                title={row.name}
+              >
                 {row.name}
               </span>
               {row.pdgaNumber && (
@@ -332,13 +335,13 @@ function Standings({
                   href={`https://www.pdga.com/player/${row.pdgaNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden shrink-0 rounded-full bg-linear-to-l from-[#008d6f] to-[#003F6A] px-2 py-0.5 text-[10px] font-semibold text-white sm:inline"
+                  className="hidden shrink-0 rounded-full bg-linear-to-l from-brand-green to-primary-deep px-2 py-0.5 text-[10px] font-semibold text-white sm:inline"
                 >
                   #{row.pdgaNumber}
                 </a>
               )}
               {row.round.status === "dns" && (
-                <span className="shrink-0 rounded-full border border-[#D6D6D6] px-1.75 py-px text-[10px] font-bold text-[#5A5A5A]">
+                <span className="shrink-0 rounded-full border border-track-strong px-1.75 py-px text-[10px] font-bold text-subtle-foreground">
                   DNS R{roundNumber}
                 </span>
               )}
@@ -357,9 +360,9 @@ function Standings({
                   <span
                     key={i}
                     title={`${stations[i]?.number} ${stations[i]?.description}: ${detail}`}
-                    className={`grid place-items-center border-2 text-[13px] font-bold tabular-nums transition-colors duration-800 ease-in-out ${
+                    className={`grid place-items-center border-2 text-[13px] font-bold tabular-nums transition-colors duration-800 ease-in-out motion-reduce:transition-none ${
                       compact ? "h-8.5 rounded-lg" : "h-9 rounded-[9px]"
-                    } ${current ? "border-[#009E73]" : "border-transparent"}`}
+                    } ${current ? "border-success" : "border-transparent"}`}
                     style={{ background: heatColour(rate ?? 0, "light") }}
                   >
                     {hits}
@@ -367,7 +370,7 @@ function Standings({
                 );
               })}
             </span>
-            <span className="text-right text-sm text-[#5A5A5A] tabular-nums">
+            <span className="text-right text-sm text-subtle-foreground tabular-nums">
               {row.hitLabel}
             </span>
             <span className="text-right font-display text-[22px] font-bold tabular-nums">
@@ -378,16 +381,16 @@ function Standings({
       </LayoutGroup>
 
       {visible.length === 0 && (
-        <p className="py-10 text-center text-sm text-[#8B8B8B]">
+        <p className="py-10 text-center text-sm text-muted-foreground">
           No players yet.
         </p>
       )}
 
       {visible.length > 0 && (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-3 pb-1.5 text-xs text-[#8B8B8B]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-3 pb-1.5 text-xs text-muted-foreground">
           {showCurrent && (
             <span className="hidden items-center gap-2 sm:flex">
-              <span className="size-3.5 rounded border-2 border-[#009E73]" />
+              <span className="size-3.5 rounded border-2 border-success" />
               Station being putted now
             </span>
           )}
@@ -440,7 +443,7 @@ function RoundProgressSection({
   const style = { "--track": `${trackWidth}px` } as CSSProperties;
   const header = (
     <div
-      className={`${ROUND_GRID} px-4 text-[11px] font-semibold text-[#8B8B8B]`}
+      className={`${ROUND_GRID} px-4 text-[11px] font-semibold text-muted-foreground`}
     >
       <span>Player</span>
       <span
@@ -519,16 +522,16 @@ function StationCells({
       {progress.cells.map((cell, i) => (
         <span
           key={i}
-          className={`grid place-items-center font-bold tabular-nums transition-colors duration-800 ease-in-out ${
+          className={`grid place-items-center font-bold tabular-nums transition-colors duration-800 ease-in-out motion-reduce:transition-none ${
             tall ? "h-7 rounded-[7px] text-[13px]" : "h-6.5 rounded-md text-xs"
           } ${
             cell.state === "current"
-              ? "bg-[#009E73] text-white"
+              ? "bg-success text-white"
               : cell.state === "todo"
-                ? "bg-[#F1F1F1]"
+                ? "bg-track"
                 : cell.state === "dns"
                   ? "bg-transparent"
-                  : "text-[#212121]"
+                  : "text-foreground"
           }`}
           style={
             cell.state === "done"
@@ -568,16 +571,17 @@ function RoundCard({
   perLine: number;
 }) {
   const muted = progress.status === "not-started" || progress.status === "dns";
-  const ink = muted ? "text-[#8B8B8B]" : "text-[#212121]";
+  const ink = muted ? "text-muted-foreground" : "text-foreground";
 
   if (members) {
     return (
       <div
-        className={`flex flex-col gap-2 rounded-[14px] bg-white px-4 py-2.5 ${CARD_SHADOW}`}
+        className={`flex flex-col gap-2 rounded-[14px] bg-card px-4 py-2.5 ${CARD_SHADOW}`}
       >
         <div className="flex items-baseline gap-2">
           <span
-            className={`min-w-0 flex-1 text-[15px] leading-[1.2] font-semibold break-words ${ink}`}
+            className={`min-w-0 flex-1 truncate text-[15px] leading-[1.2] font-semibold ${ink}`}
+            title={name}
           >
             {name}
           </span>
@@ -596,7 +600,7 @@ function RoundCard({
         </div>
         {members.map((m, i) => (
           <div key={i} className="flex flex-col gap-1">
-            <span className="text-xs font-semibold text-[#5A5A5A]">
+            <span className="text-xs font-semibold text-subtle-foreground">
               {m.name}
             </span>
             <StationCells progress={m.progress} tall={tall} perLine={perLine} />
@@ -608,11 +612,12 @@ function RoundCard({
 
   return (
     <div
-      className={`${ROUND_GRID} items-center rounded-[14px] bg-white px-4 py-2 ${CARD_SHADOW}`}
+      className={`${ROUND_GRID} items-center rounded-[14px] bg-card px-4 py-2 ${CARD_SHADOW}`}
     >
       <span className="flex min-w-0 flex-col gap-0.5">
         <span
-          className={`text-[15px] leading-[1.2] font-semibold break-words ${ink}`}
+          className={`min-w-0 truncate text-[15px] leading-[1.2] font-semibold ${ink}`}
+          title={name}
         >
           {name}
         </span>
@@ -647,10 +652,10 @@ function RegisteredPlayers({ event }: { event: LeagueEvent }) {
 
   return (
     <section
-      className={`rounded-3xl bg-white px-4 py-5 sm:px-6 ${CARD_SHADOW}`}
+      className={`rounded-3xl bg-card px-4 py-5 sm:px-6 ${CARD_SHADOW}`}
     >
       <h2 className="mb-4 font-display text-2xl font-bold">
-        Registered Players
+        Registered players
       </h2>
       <Table>
         <TableHeader>

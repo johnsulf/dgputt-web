@@ -7,6 +7,7 @@ import { useLiveEvent } from "@/app/components/event/live/use-live-event";
 import { LiveEventView } from "@/app/components/event/live/live-event-view";
 import type { LeagueInstance } from "@/app/interfaces/league";
 import Link from "next/link";
+import { useDocumentTitle } from "@/lib/use-document-title";
 
 export default function LivePage({
   params,
@@ -44,11 +45,12 @@ export default function LivePage({
     isAdmin ? id : "",
     isAdmin ? eventId : "",
   );
+  useDocumentTitle(event ? `${event.title || "Event"} · Live board` : null);
 
   if (authLoading || checking) {
     return (
       <div className="flex h-dvh items-center justify-center">
-        <div className="text-zinc-500">Loading...</div>
+        <div className="text-(--tv-muted)">Loading...</div>
       </div>
     );
   }
@@ -56,10 +58,10 @@ export default function LivePage({
   if (!user) {
     return (
       <div className="flex h-dvh flex-col items-center justify-center gap-4">
-        <p className="text-zinc-400">Log in to access the live view.</p>
+        <p className="text-(--tv-muted)">Log in to access the live view.</p>
         <Link
           href="/auth"
-          className="rounded-lg bg-zinc-700 px-4 py-2 text-sm text-zinc-200 hover:bg-zinc-600"
+          className="rounded-lg bg-(--tv-tile-active) px-4 py-2 text-sm text-(--tv-ink) hover:bg-(--tv-track-strong)"
         >
           Login
         </Link>
@@ -70,14 +72,14 @@ export default function LivePage({
   if (!isAdmin) {
     return (
       <div className="flex h-dvh flex-col items-center justify-center gap-4">
-        <p className="text-zinc-400">
+        <p className="text-(--tv-muted)">
           You must be a league admin to access the live view.
         </p>
         <Link
           href={`/leagues/${id}`}
-          className="rounded-lg bg-zinc-700 px-4 py-2 text-sm text-zinc-200 hover:bg-zinc-600"
+          className="rounded-lg bg-(--tv-tile-active) px-4 py-2 text-sm text-(--tv-ink) hover:bg-(--tv-track-strong)"
         >
-          Back to League
+          Back to league
         </Link>
       </div>
     );
@@ -86,7 +88,7 @@ export default function LivePage({
   if (eventLoading) {
     return (
       <div className="flex h-dvh items-center justify-center">
-        <div className="text-zinc-500">Connecting to live data...</div>
+        <div className="text-(--tv-muted)">Connecting to live data...</div>
       </div>
     );
   }
@@ -94,12 +96,12 @@ export default function LivePage({
   if (!event) {
     return (
       <div className="flex h-dvh flex-col items-center justify-center gap-4">
-        <p className="text-zinc-400">Event not found.</p>
+        <p className="text-(--tv-muted)">Event not found.</p>
         <Link
           href={`/leagues/${id}`}
-          className="rounded-lg bg-zinc-700 px-4 py-2 text-sm text-zinc-200 hover:bg-zinc-600"
+          className="rounded-lg bg-(--tv-tile-active) px-4 py-2 text-sm text-(--tv-ink) hover:bg-(--tv-track-strong)"
         >
-          Back to League
+          Back to league
         </Link>
       </div>
     );

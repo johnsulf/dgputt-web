@@ -14,7 +14,7 @@ export function LiveDot({ className = "" }: { className?: string }) {
   return (
     <span
       aria-hidden
-      className={`inline-block shrink-0 rounded-full animate-dgpulse ${className}`}
+      className={`inline-block shrink-0 rounded-full animate-dgpulse motion-reduce:animate-none ${className}`}
     />
   );
 }
@@ -24,14 +24,14 @@ const MOVEMENT_COLOURS: Record<
   { up: string; down: string; same: string }
 > = {
   light: {
-    up: "text-[#009E73]",
-    down: "text-[#CC3311]",
-    same: "text-[#C9C9C9]",
+    up: "text-success",
+    down: "text-destructive",
+    same: "text-muted-foreground/50",
   },
   dark: {
-    up: "text-[#7DDA91]",
-    down: "text-[#E87B86]",
-    same: "text-[#5A5A5A]",
+    up: "text-(--tv-up)",
+    down: "text-(--tv-down)",
+    same: "text-subtle-foreground",
   },
 };
 
@@ -41,7 +41,7 @@ export function GroupTag({ group, tone }: { group?: number; tone: Tone }) {
   return (
     <span
       className={`text-xs font-semibold ${
-        tone === "light" ? "text-[#8B8B8B]" : "text-[#B0B0B0]"
+        tone === "light" ? "text-muted-foreground" : "text-(--tv-muted)"
       }`}
     >
       Group {group}
@@ -56,7 +56,7 @@ export function GroupTag({ group, tone }: { group?: number; tone: Tone }) {
 export function StageCell({ out, tone }: { out?: string; tone: Tone }) {
   if (out === "W") {
     return (
-      <span className="justify-self-end rounded-full bg-[#FDD700] px-1.5 text-[11px] font-bold text-[#212121]">
+      <span className="justify-self-end rounded-full bg-secondary px-1.5 text-[11px] font-bold text-foreground">
         W
       </span>
     );
@@ -64,7 +64,7 @@ export function StageCell({ out, tone }: { out?: string; tone: Tone }) {
   return (
     <span
       className={`text-right text-xs font-semibold ${
-        tone === "light" ? "text-[#8B8B8B]" : "text-(--tv-muted)"
+        tone === "light" ? "text-muted-foreground" : "text-(--tv-muted)"
       }`}
     >
       {out ?? ""}
@@ -108,14 +108,14 @@ const NOW_COLOURS: Record<
   { ahead: string; behind: string; tied: string }
 > = {
   light: {
-    ahead: "text-[#00704F]",
-    behind: "text-[#CC3311]",
-    tied: "text-[#5A5A5A]",
+    ahead: "text-success-strong",
+    behind: "text-destructive",
+    tied: "text-subtle-foreground",
   },
   dark: {
-    ahead: "text-[#7DDA91]",
-    behind: "text-[#E87B86]",
-    tied: "text-[#B0B0B0]",
+    ahead: "text-(--tv-up)",
+    behind: "text-(--tv-down)",
+    tied: "text-(--tv-muted)",
   },
 };
 
@@ -137,7 +137,7 @@ export function NowScore({
   if (!now) {
     if (state !== "upcoming" && state !== "final") return <span />;
     return (
-      <span className="text-center text-[11px] font-semibold text-[#8B8B8B]">
+      <span className="text-center text-[11px] font-semibold text-muted-foreground">
         {state === "final" ? "Done" : "Waiting"}
       </span>
     );
@@ -160,16 +160,16 @@ export function NowScore({
 
 const BAR_COLOURS: Record<Tone, Record<BarState, string>> = {
   light: {
-    winner: "bg-[#212121]",
-    loser: "bg-[#D6D6D6]",
-    leading: "bg-[#4280AD]",
-    trailing: "bg-[#9EBBD1]",
+    winner: "bg-foreground",
+    loser: "bg-track-strong",
+    leading: "bg-primary",
+    trailing: "bg-primary/50",
   },
   dark: {
-    winner: "bg-[#FDD700]",
-    loser: "bg-[#3A3A3A]",
-    leading: "bg-[#2DA4FA]",
-    trailing: "bg-[#5A7690]",
+    winner: "bg-secondary",
+    loser: "bg-(--tv-bar-loser)",
+    leading: "bg-(--tv-bar-leading)",
+    trailing: "bg-(--tv-bar-trailing)",
   },
 };
 
@@ -180,16 +180,16 @@ const SCORE_GRID: Record<
   light: {
     grid: "grid-cols-[minmax(0,1fr)_minmax(80px,150px)_40px] gap-x-3.5 gap-y-2.5",
     name: "text-base",
-    track: "bg-[#F1F1F1]",
+    track: "bg-track",
     score: "text-2xl",
-    ink: "text-[#212121]",
+    ink: "text-foreground",
   },
   dark: {
     grid: "grid-cols-[minmax(0,1fr)_110px_40px] gap-x-3 gap-y-1.5",
     name: "text-[17px]",
     track: "bg-white/8",
     score: "text-[28px]",
-    ink: "text-[#F5F5F5]",
+    ink: "text-(--tv-ink)",
   },
 };
 
@@ -218,7 +218,8 @@ export function MatchScoreGrid({
   if (match.walkoverPlayer) {
     return (
       <span
-        className={`leading-[1.2] font-bold break-words ${s.name} ${s.ink}`}
+        className={`block min-w-0 truncate leading-[1.2] font-bold ${s.name} ${s.ink}`}
+        title={match.walkoverPlayer}
       >
         {match.walkoverPlayer}
       </span>
@@ -227,24 +228,26 @@ export function MatchScoreGrid({
   return (
     <div className={`grid items-center ${s.grid}`}>
       {match.sides.map((side, i) => {
-        const ink = side.lost ? "text-[#8B8B8B]" : s.ink;
+        const ink = side.lost ? "text-muted-foreground" : s.ink;
         return (
           <div key={i} className="contents">
             <span
-              className={`min-w-0 leading-[1.2] break-words ${s.name} ${ink} ${
+              className={`min-w-0 leading-[1.2] ${s.name} ${ink} ${
                 side.lost ? "font-medium" : "font-bold"
               }`}
             >
-              {side.name}
+              <span className="block truncate" title={side.name}>
+                {side.name}
+              </span>
               {side.players && (
-                <span className="block text-[0.8em] font-medium text-[#8B8B8B]">
+                <span className="block truncate text-[0.8em] font-medium text-muted-foreground">
                   {side.players}
                 </span>
               )}
             </span>
             <span className={`h-2 overflow-hidden rounded ${s.track}`}>
               <span
-                className={`block h-full rounded transition-[width] duration-800 ease-in-out ${
+                className={`block h-full rounded transition-[width] duration-800 ease-in-out motion-reduce:transition-none ${
                   BAR_COLOURS[tone][side.bar]
                 }`}
                 style={{ width: `${side.barPct}%` }}
@@ -264,14 +267,14 @@ export function MatchScoreGrid({
 
 const STATUS_PILL: Record<Tone, Record<MatchView["status"], string>> = {
   light: {
-    live: "bg-[rgba(0,158,115,.12)] text-[#00704F] px-2.5 py-0.75",
-    final: "bg-[#F1F1F1] text-[#5A5A5A] px-2.5 py-0.75",
-    upcoming: "border border-[#D6D6D6] text-[#8B8B8B] px-2.5 py-0.5",
+    live: "bg-success/12 text-success-strong px-2.5 py-0.75",
+    final: "bg-track text-subtle-foreground px-2.5 py-0.75",
+    upcoming: "border border-track-strong text-muted-foreground px-2.5 py-0.5",
   },
   dark: {
-    live: "bg-[rgba(0,158,115,.22)] text-[#7DDA91] px-2.25 py-0.5",
-    final: "bg-white/8 text-[#B0B0B0] px-2.25 py-0.5",
-    upcoming: "text-[#8B8B8B] px-2.25 py-0.5",
+    live: "bg-success/22 text-(--tv-up) px-2.25 py-0.5",
+    final: "bg-white/8 text-(--tv-muted) px-2.25 py-0.5",
+    upcoming: "text-muted-foreground px-2.25 py-0.5",
   },
 };
 
@@ -295,9 +298,9 @@ export function MatchStatusPill({
     >
       {status === "live" &&
         (tone === "light" ? (
-          <LiveDot className="size-1.75 bg-[#009E73]" />
+          <LiveDot className="size-1.75 bg-success" />
         ) : (
-          <span className="size-1.5 rounded-full bg-[#38C757]" />
+          <span className="size-1.5 rounded-full bg-live" />
         ))}
       {match.walkoverPlayer ? "Walkover" : STATUS_LABEL[status]}
     </span>
@@ -321,19 +324,19 @@ export function RoundProgressBar({
   return (
     <div
       className={`flex gap-0.5 overflow-hidden ${
-        tone === "light" ? "bg-[rgba(33,33,33,.1)]" : "bg-white/12"
+        tone === "light" ? "bg-foreground/10" : "bg-white/12"
       } ${className}`}
     >
       <div
-        className={`h-full transition-[width] duration-800 ease-in-out ${
+        className={`h-full transition-[width] duration-800 ease-in-out motion-reduce:transition-none ${
           finishedClassName ??
-          (tone === "light" ? "bg-[#212121]" : "bg-[#FDD700]")
+          (tone === "light" ? "bg-foreground" : "bg-secondary")
         }`}
         style={{ width: `${pct(stats.finished)}%` }}
       />
       <div
-        className={`h-full transition-[width] duration-800 ease-in-out ${
-          tone === "light" ? "bg-[#009E73]" : "bg-[#38C757]"
+        className={`h-full transition-[width] duration-800 ease-in-out motion-reduce:transition-none ${
+          tone === "light" ? "bg-success" : "bg-live"
         }`}
         style={{ width: `${pct(stats.playing)}%` }}
       />
@@ -347,21 +350,23 @@ export function RoundProgressBar({
  */
 export function heatColour(p: number, tone: Tone): string {
   const level = Math.min(1, Math.max(0, (p - 0.3) / 0.65));
-  return tone === "light"
-    ? `rgba(47,100,136,${(0.05 + level * 0.5).toFixed(3)})`
-    : `rgba(45,164,250,${(0.08 + level * 0.47).toFixed(3)})`;
+  const [colour, alpha] =
+    tone === "light"
+      ? ["var(--primary)", 0.05 + level * 0.5]
+      : ["var(--tv-bar-leading)", 0.08 + level * 0.47];
+  return `color-mix(in srgb, ${colour} ${(alpha * 100).toFixed(1)}%, transparent)`;
 }
 
 const POINTS_PILL: Record<Tone, [string, string, string]> = {
   light: [
-    "bg-[#F1F1F1] text-[#212121]",
-    "bg-[rgba(253,215,0,.35)] text-[#212121]",
-    "bg-[#FDD700] text-[#212121]",
+    "bg-track text-foreground",
+    "bg-secondary/35 text-foreground",
+    "bg-secondary text-foreground",
   ],
   dark: [
-    "bg-white/8 text-[#B0B0B0]",
-    "bg-[rgba(253,215,0,.22)] text-[#FDD700]",
-    "bg-[#FDD700] text-[#212121]",
+    "bg-white/8 text-(--tv-muted)",
+    "bg-secondary/22 text-secondary",
+    "bg-secondary text-foreground",
   ],
 };
 

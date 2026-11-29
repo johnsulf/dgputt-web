@@ -18,7 +18,7 @@ export function FavouriteLeagues() {
 
   return (
     <section className="rounded-2xl bg-primary/20 p-4">
-      <h2>Your Starred Leagues ({favourites.length})</h2>
+      <h2>Your starred leagues ({favourites.length})</h2>
 
       {favourites.length === 0 ? (
         <p className="text-center text-sm text-muted-foreground">

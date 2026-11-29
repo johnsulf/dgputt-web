@@ -104,7 +104,7 @@ function MemberCard({ member }: { member: TeamMember }) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-white"
               style={{
-                background: "linear-gradient(to left, #008d6f, #003F6A)",
+                background: "linear-gradient(to left, var(--brand-green), var(--primary-deep))",
               }}
             >
               #{member.pdga}
@@ -118,7 +118,7 @@ function MemberCard({ member }: { member: TeamMember }) {
                 className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-white"
                 style={{
                   background:
-                    "linear-gradient(to right, #833ab4, #fd1d1d, #fcb045)",
+                    "linear-gradient(to right, var(--instagram-1), var(--instagram-2), var(--instagram-3))",
                 }}
               >
                 @{member.instagram}

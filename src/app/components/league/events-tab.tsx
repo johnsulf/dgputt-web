@@ -63,10 +63,10 @@ export function EventsTab({ league, seasonFilter }: EventsTabProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Next Event */}
+      {/* Next event */}
       {nextEvent && ongoingEvents.length === 0 && (
         <section>
-          <h3 className="mb-2 text-sm font-bold">Next Event</h3>
+          <h3 className="mb-2 text-sm font-bold">Next event</h3>
           <EventCard
             event={nextEvent}
             leagueId={league.id}
@@ -79,7 +79,7 @@ export function EventsTab({ league, seasonFilter }: EventsTabProps) {
       {ongoingEvents.length > 0 && (
         <section>
           <h3 className="mb-2 text-sm font-bold">
-            {ongoingEvents.length === 1 ? "Ongoing Event" : "Ongoing Events"}
+            {ongoingEvents.length === 1 ? "Ongoing event" : "Ongoing events"}
           </h3>
           <div className="flex flex-col gap-2">
             {ongoingEvents.map((event) => (
@@ -100,7 +100,7 @@ export function EventsTab({ league, seasonFilter }: EventsTabProps) {
           <AccordionItem value="upcoming">
             <AccordionTrigger>
               <h3 className="text-sm font-bold">
-                Upcoming Events ({upcomingEvents.length})
+                Upcoming events ({upcomingEvents.length})
               </h3>
             </AccordionTrigger>
             <AccordionContent>
@@ -124,7 +124,7 @@ export function EventsTab({ league, seasonFilter }: EventsTabProps) {
           <AccordionItem value="finished">
             <AccordionTrigger>
               <h3 className="text-sm font-bold">
-                Finished Events ({finishedEvents.length})
+                Finished events ({finishedEvents.length})
               </h3>
             </AccordionTrigger>
             <AccordionContent>
@@ -148,7 +148,7 @@ export function EventsTab({ league, seasonFilter }: EventsTabProps) {
           <AccordionItem value="incomplete">
             <AccordionTrigger>
               <h3 className="text-sm font-bold">
-                Incomplete Events ({incompleteEvents.length})
+                Incomplete events ({incompleteEvents.length})
               </h3>
             </AccordionTrigger>
             <AccordionContent>

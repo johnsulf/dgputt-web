@@ -43,7 +43,7 @@ export default function DeleteAccountPage() {
           If you can no longer sign in to the app, send an email to{" "}
           <a
             href="mailto:contact@dgputt.app?subject=Delete%20my%20dgputt%20account"
-            className="underline text-blue-700"
+            className="underline underline-offset-4 hover:text-primary"
           >
             contact@dgputt.app
           </a>{" "}
@@ -102,12 +102,12 @@ export default function DeleteAccountPage() {
           about how we handle personal data, contact us at{" "}
           <a
             href="mailto:contact@dgputt.app"
-            className="underline text-blue-700"
+            className="underline underline-offset-4 hover:text-primary"
           >
             contact@dgputt.app
           </a>{" "}
           or read our{" "}
-          <a href="/privacy-policy" className="underline text-blue-700">
+          <a href="/privacy-policy" className="underline underline-offset-4 hover:text-primary">
             privacy policy
           </a>
           .

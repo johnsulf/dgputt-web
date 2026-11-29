@@ -118,7 +118,7 @@ export default function PrivacyPolicy() {
           please contact us at{" "}
           <a
             href="mailto:contact@dgputt.app"
-            className="underline text-blue-700"
+            className="underline underline-offset-4 hover:text-primary"
           >
             contact@dgputt.app
           </a>

@@ -50,14 +50,14 @@ export default function LeaguePlayerGuidePage() {
         <Link href="/guide" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
           League guide
         </Link>
-        <div className="space-y-4 rounded-3xl bg-[#092b46] p-6 text-white sm:p-10">
+        <div className="space-y-4 rounded-3xl bg-primary-deep p-6 text-primary-deep-foreground sm:p-10">
           <h1 className="text-4xl/tight! tracking-tight sm:text-5xl/tight!">How to join a putting league</h1>
-          <p className="max-w-2xl text-lg leading-relaxed text-slate-100">
+          <p className="max-w-2xl text-lg leading-relaxed text-primary-deep-foreground/90">
             Find your league, sign up for an event and see how you did. You’ll
             need a free dgputt account to register. Check with the organiser
             about any event fee.
           </p>
-          <a href="#join" className="inline-flex min-h-11 items-center rounded-xl bg-secondary px-4 py-2 font-semibold text-secondary-foreground hover:bg-[#ffe16a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+          <a href="#join" className="inline-flex min-h-11 items-center rounded-xl bg-secondary px-4 py-2 font-semibold text-secondary-foreground hover:bg-secondary-bright focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
             Find your first event
           </a>
         </div>
@@ -90,7 +90,7 @@ export default function LeaguePlayerGuidePage() {
           </p>
           <AppStoreLinks />
         </div>
-        <figure className="flex flex-col items-center justify-center gap-3 rounded-2xl bg-[#092b46] p-5 text-white">
+        <figure className="flex flex-col items-center justify-center gap-3 rounded-2xl bg-primary-deep p-5 text-primary-deep-foreground">
           <ScreenshotPreview {...leagueScreenshot} className="rounded-2xl">
             <Image
               src={leagueScreenshot.src}
@@ -133,7 +133,7 @@ export default function LeaguePlayerGuidePage() {
             </div>
           ))}
         </div>
-        <p className="rounded-xl bg-[#092b46] px-5 py-4 text-white">
+        <p className="rounded-xl bg-primary-deep px-5 py-4 text-primary-deep-foreground">
           Use <strong>Enter score</strong> when it’s available. If you’re playing in a group or a match, agree on one person to enter the scores. If a score looks wrong, ask the organiser to correct it.
         </p>
         <Link href="/guide#formats" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
@@ -158,7 +158,7 @@ export default function LeaguePlayerGuidePage() {
               <dd>Eligible rated events can move your personal rating. Check it in the league’s <strong>Players</strong> tab.</dd>
             </div>
           </dl>
-          <Link href="/leagues" className="inline-flex min-h-11 items-center rounded-xl bg-secondary px-4 py-2 font-semibold text-secondary-foreground hover:bg-[#ffe16a]">
+          <Link href="/leagues" className="inline-flex min-h-11 items-center rounded-xl bg-secondary px-4 py-2 font-semibold text-secondary-foreground hover:bg-secondary-bright">
             Browse leagues on the web
           </Link>
           <p className="text-sm">
@@ -166,7 +166,7 @@ export default function LeaguePlayerGuidePage() {
             and enter scores in the app. <Link href="/guide#web-results" className="font-semibold underline underline-offset-4">See an example of web results.</Link>
           </p>
         </div>
-        <figure className="flex flex-col items-center justify-center gap-3 rounded-2xl bg-[#092b46] p-5 text-white">
+        <figure className="flex flex-col items-center justify-center gap-3 rounded-2xl bg-primary-deep p-5 text-primary-deep-foreground">
           <ScreenshotPreview {...resultsScreenshot} className="rounded-2xl">
             <Image
               src={resultsScreenshot.src}

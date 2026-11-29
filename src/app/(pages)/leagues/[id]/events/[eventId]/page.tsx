@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { LeagueEvent, LeagueInstance } from "@/app/interfaces/league";
 import { EventView } from "@/app/components/event/event-view";
+import { useDocumentTitle } from "@/lib/use-document-title";
 
 export default function EventDetailPage({
   params,
@@ -19,6 +20,9 @@ export default function EventDetailPage({
   const [league, setLeague] = useState<LeagueInstance | null>(null);
   const [event, setEvent] = useState<LeagueEvent | null>(null);
   const [loading, setLoading] = useState(true);
+  useDocumentTitle(
+    event && league ? `${event.title || "Event"} · ${league.title}` : null,
+  );
 
   useEffect(() => {
     if (authLoading) return;
@@ -45,7 +49,7 @@ export default function EventDetailPage({
   }, [id, eventId, user, authLoading]);
 
   if (authLoading || loading) {
-    return <EventDetailSkeleton leagueId={id} />;
+    return <EventDetailSkeleton />;
   }
 
   if (!user) {
@@ -64,7 +68,7 @@ export default function EventDetailPage({
       <div className="flex flex-col items-center justify-center gap-4 p-12">
         <p className="text-muted-foreground">Event not found.</p>
         <Link href={`/leagues/${id}`}>
-          <Button variant="outline">Back to League</Button>
+          <Button variant="outline">Back to league</Button>
         </Link>
       </div>
     );
@@ -73,12 +77,11 @@ export default function EventDetailPage({
   return <EventView league={league} event={event} />;
 }
 
-function EventDetailSkeleton({ leagueId }: { leagueId: string }) {
+function EventDetailSkeleton() {
   return (
     <div className="p-4">
-      <Link href={`/leagues/${leagueId}`}>
-        <Button variant="outline">Back to League</Button>
-      </Link>
+      {/* Breadcrumb */}
+      <Skeleton className="h-5 w-64" />
       <div className="mt-4 rounded-3xl border bg-card p-6">
         <Skeleton className="h-8 w-48" />
         <Skeleton className="mt-2 h-4 w-32" />

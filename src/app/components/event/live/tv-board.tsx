@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import type { LeagueEvent } from "@/app/interfaces/league";
 import { useTvSettings, type TvTheme } from "@/lib/view-settings";
@@ -12,50 +12,8 @@ import { LiveDot } from "../live-parts";
 const CANVAS_WIDTH = 1280;
 const CANVAS_HEIGHT = 720;
 
-// Board colours per theme. The boards use these as var(--tv-*) classes, so
-// the theme is switched in one place.
-const TV_THEMES: Record<TvTheme, Record<string, string>> = {
-  dark: {
-    "--tv-page": "#121212",
-    "--tv-panel": "#1E1E1E",
-    "--tv-tile": "#1A1A1A",
-    "--tv-tile-active": "#262626",
-    "--tv-ink": "#F5F5F5",
-    "--tv-muted": "#B0B0B0",
-    "--tv-accent": "#FDD700",
-    "--tv-line": "rgba(255,255,255,.05)",
-    "--tv-tile-line": "rgba(255,255,255,.06)",
-    "--tv-active-line": "rgba(253,215,0,.35)",
-    "--tv-active-row": "rgba(253,215,0,.07)",
-    "--tv-track": "rgba(255,255,255,.06)",
-    "--tv-track-strong": "rgba(255,255,255,.12)",
-    "--tv-chip": "rgba(255,255,255,.08)",
-    "--tv-round-bg": "rgba(253,215,0,.18)",
-    "--tv-round-ink": "#FDD700",
-    "--tv-live-bg": "rgba(0,158,115,.2)",
-    "--tv-live-ink": "#7DDA91",
-  },
-  light: {
-    "--tv-page": "#F2F0EA",
-    "--tv-panel": "#FFFFFF",
-    "--tv-tile": "#FFFFFF",
-    "--tv-tile-active": "#FFFBE0",
-    "--tv-ink": "#212121",
-    "--tv-muted": "#5A5A5A",
-    "--tv-accent": "#8A6D00",
-    "--tv-line": "rgba(0,0,0,.06)",
-    "--tv-tile-line": "rgba(0,0,0,.06)",
-    "--tv-active-line": "rgba(214,170,0,.65)",
-    "--tv-active-row": "rgba(253,215,0,.2)",
-    "--tv-track": "rgba(0,0,0,.06)",
-    "--tv-track-strong": "rgba(0,0,0,.1)",
-    "--tv-chip": "rgba(0,0,0,.06)",
-    "--tv-round-bg": "#FDD700",
-    "--tv-round-ink": "#212121",
-    "--tv-live-bg": "rgba(0,158,115,.14)",
-    "--tv-live-ink": "#00704F",
-  },
-};
+// Board colours per theme live in globals.css ([data-tv-theme]); the
+// boards read them as var(--tv-*) classes.
 
 /** The TV board's theme, used as the `tone` of the shared live parts. */
 export function useTvTone(): TvTheme {
@@ -106,7 +64,7 @@ export function TvFooter({
   pages: number;
 }) {
   return (
-    <div className="flex justify-between gap-4 text-xs text-[#8B8B8B]">
+    <div className="flex justify-between gap-4 text-xs text-muted-foreground">
       <span>{legend}</span>
       <span className="shrink-0">
         {pages > 1 && (
@@ -126,7 +84,7 @@ export function TvCanvas({ children }: { children: ReactNode }) {
   return (
     <div
       className="fixed inset-0 flex items-center justify-center overflow-hidden bg-(--tv-page)"
-      style={TV_THEMES[tone] as CSSProperties}
+      data-tv-theme={tone}
     >
       <div
         className="flex shrink-0 flex-col gap-3.5 px-7 pt-5 pb-4 text-(--tv-ink)"
@@ -176,7 +134,7 @@ export function TvTopBar({
       </div>
       {isLive ? (
         <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-(--tv-live-bg) px-3 py-1.5 text-xs font-bold tracking-[.08em] text-(--tv-live-ink)">
-          <LiveDot className="size-2 bg-[#38C757]" />
+          <LiveDot className="size-2 bg-live" />
           LIVE
         </span>
       ) : event.finished ? (

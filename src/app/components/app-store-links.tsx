@@ -39,8 +39,8 @@ export function AppStoreLinks({
         >
           <span
             className={cn(
-              "block w-fit max-w-full overflow-hidden rounded-md border border-neutral-300 bg-white",
-              showRatings && "transition-colors group-hover:border-neutral-500",
+              "block w-fit max-w-full overflow-hidden rounded-md border border-border bg-white",
+              showRatings && "transition-colors group-hover:border-muted-foreground",
             )}
           >
             <Image
@@ -56,7 +56,7 @@ export function AppStoreLinks({
               <span aria-hidden="true" className="relative text-base leading-none tracking-[0.04em] whitespace-nowrap text-foreground/20">
                 ★★★★★
                 <span
-                  className="absolute inset-y-0 left-0 overflow-hidden text-yellow-400"
+                  className="absolute inset-y-0 left-0 overflow-hidden text-secondary"
                   style={{ width: `${(rating / 5) * 100}%` }}
                 >
                   ★★★★★
