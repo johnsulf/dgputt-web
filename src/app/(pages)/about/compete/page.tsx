@@ -27,7 +27,10 @@ const waysToPlay = [
         bullets: [
           "Cornhole: take two putts per set. One make scores 1, two makes score 3. First to 11 wins, with no ties.",
           "Sevens: take turns putting. A make adds a point to the board. A miss means you collect all points on the board. First to 7 points loses.",
-          "JYLY: compete for the highest score in Normal or Long mode.",
+          <>
+            <Link href="/jyly" className="font-semibold underline underline-offset-4 hover:text-primary">JYLY</Link>: compete for the highest score in
+            Normal or Long mode.
+          </>,
         ],
       },
       {
@@ -158,7 +161,7 @@ export default function CompetePage() {
                       <AccordionTrigger className="text-base">{detail.title}</AccordionTrigger>
                       <AccordionContent className="text-base">
                         <ul className="list-disc space-y-2 pl-5">
-                          {detail.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                          {detail.bullets.map((bullet, i) => <li key={i}>{bullet}</li>)}
                         </ul>
                       </AccordionContent>
                     </AccordionItem>

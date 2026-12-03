@@ -43,7 +43,12 @@ const watchScreenshot = {
   alt: "StormPutt on Wear OS showing score buttons for the first station at 5 metres",
 };
 
-const freeGames = [
+const freeGames: {
+  title: string;
+  summary: string;
+  putts: string;
+  more?: { href: string; label: string };
+}[] = [
   {
     title: "StormPutt",
     summary:
@@ -67,6 +72,7 @@ const freeGames = [
     summary:
       "An adaptive game that adjusts distance based on your performance. Hit all 5? Move farther. Miss all 5? Move closer. Score = hits × distance. Available in Normal and Long variants.",
     putts: "100",
+    more: { href: "/jyly", label: "JYLY rules, distances and good scores" },
   },
   {
     title: "Frøysa",
@@ -205,6 +211,14 @@ export default function AboutPage() {
               <AccordionTrigger>{game.title}</AccordionTrigger>
               <AccordionContent>
                 <p>{game.summary}</p>
+                {game.more && (
+                  <Link
+                    href={game.more.href}
+                    className="inline-flex min-h-11 w-fit items-center font-semibold underline underline-offset-4 hover:text-primary"
+                  >
+                    {game.more.label}
+                  </Link>
+                )}
               </AccordionContent>
             </AccordionItem>
           ))}
@@ -357,7 +371,8 @@ export default function AboutPage() {
             <AccordionContent>
               <p>
                 Distance-based hit percentages for each game. Filter by time
-                period. JYLY includes a live global rating.
+                period. <Link href="/jyly" className="font-semibold underline underline-offset-4 hover:text-primary">JYLY</Link> includes a live
+                global rating.
               </p>
             </AccordionContent>
           </AccordionItem>
