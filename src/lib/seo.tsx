@@ -18,15 +18,21 @@ export function pageMetadata({
   path,
   title,
   description,
+  languages,
+  locale,
 }: {
   path: string;
   title: string;
   description: string;
+  // hreflang alternates, e.g. { en: "/jyly", nb: "/no/jyly", "x-default": "/jyly" }
+  languages?: Record<string, string>;
+  // Open Graph locale, e.g. "nb_NO". Defaults to en_US.
+  locale?: string;
 }): Metadata {
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(languages && { languages }) },
     openGraph: {
       title,
       description,
@@ -34,6 +40,7 @@ export function pageMetadata({
       siteName: "dgputt",
       images: [OG_IMAGE],
       type: "website",
+      locale: locale ?? "en_US",
     },
     twitter: {
       card: "summary_large_image",
