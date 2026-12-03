@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { copy, PATHS } from "./content";
+import { copy, LANGUAGES, PATHS } from "./content";
 import { JylyPage } from "./jyly-page";
 
 export const metadata: Metadata = {
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     path: PATHS.en,
     title: copy.en.meta.title,
     description: copy.en.meta.description,
-    languages: { en: PATHS.en, nb: PATHS.no, "x-default": PATHS.en },
+    languages: LANGUAGES,
   }),
   keywords: [
     "jyly",

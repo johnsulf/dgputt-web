@@ -40,7 +40,7 @@ export function pageMetadata({
       siteName: "dgputt",
       images: [OG_IMAGE],
       type: "website",
-      ...(locale && { locale }),
+      locale: locale ?? "en_US",
     },
     twitter: {
       card: "summary_large_image",

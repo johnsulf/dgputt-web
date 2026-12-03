@@ -10,23 +10,15 @@ export const FEET: Record<number, number> = { 5: 16, 6: 20, 7: 23, 8: 26, 9: 30,
 // "More than 24,000 rounds" in the copy: 24,364 JYLY rounds played in dgputt
 // (made-putts analysis, 2026-08-05).
 
-// dgputt's global monthly JYLY ranking, as posted on Instagram
-// (AI/Scripts/outputs/leaderboard_jyly_YYYY_MM.png). Best score per player in
-// the month; "tenth" is the score in 10th place. Use these as recent context
-// for the score guidance, and update when adding a month.
-export const MONTHLY_TOP10: { month: string; winner?: number; tenth: number }[] = [
-  { month: "2026-05", winner: 812, tenth: 638 },
-  { month: "2026-06", winner: 867, tenth: 674 },
-  { month: "2026-07", winner: 854, tenth: 650 },
-  { month: "2026-08", winner: 841, tenth: 656 },
-  { month: "2026-09", winner: 886, tenth: 664 },
-  { month: "2026-10", winner: 815, tenth: 697 },
-  { month: "2026-11", winner: 839, tenth: 740 },
-];
-
 export const INSTAGRAM_URL = "https://www.instagram.com/dgputt/";
 
 export const PATHS = { en: "/jyly", no: "/no/jyly" } as const;
+
+// hreflang alternates, shared by both pages' metadata and the sitemap.
+export const LANGUAGES = { en: PATHS.en, nb: PATHS.no, "x-default": PATHS.en };
+
+// Update when the copy or the leaderboard image changes (WebPage JSON-LD).
+export const DATE_MODIFIED = "2026-12-03";
 
 type Faq = { q: string; a: string };
 
@@ -37,7 +29,6 @@ export type JylyCopy = {
   switchLabel: string;
   switchHref: string;
   switchLang: string;
-  h1: string;
   quickFacts: { value: string; label: string }[];
   about: { heading: string; body: string[] };
   example: { text: string };
@@ -87,7 +78,6 @@ export const copy: Record<JylyLocale, JylyCopy> = {
     switchLabel: "Les på norsk",
     switchHref: PATHS.no,
     switchLang: "nb",
-    h1: "The JYLY putting game",
     quickFacts: [
       { value: "100", label: "putts" },
       { value: "20 × 5", label: "sets" },
@@ -215,7 +205,6 @@ export const copy: Record<JylyLocale, JylyCopy> = {
     switchLabel: "Read in English",
     switchHref: PATHS.en,
     switchLang: "en",
-    h1: "JYLY-puttespillet",
     quickFacts: [
       { value: "100", label: "putter" },
       { value: "20 × 5", label: "sett" },

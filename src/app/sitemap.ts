@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
+import { LANGUAGES as JYLY_LANGUAGES, PATHS as JYLY_PATHS } from "./(pages)/jyly/content";
 
 // Public, indexable pages only. /download (store redirect), /auth and the
 // sign-in-gated /leagues routes are deliberately left out.
@@ -17,10 +18,11 @@ const paths = [
   "/delete-account",
 ];
 
-// Pages with a Norwegian twin. Both URLs list the same alternates (hreflang).
+// Pages with a Norwegian twin. Both URLs list the same alternates (hreflang)
+// as the pages' own metadata.
 const languageAlternates: Record<string, Record<string, string>> = {
-  "/jyly": { en: "/jyly", nb: "/no/jyly" },
-  "/no/jyly": { en: "/jyly", nb: "/no/jyly" },
+  [JYLY_PATHS.en]: JYLY_LANGUAGES,
+  [JYLY_PATHS.no]: JYLY_LANGUAGES,
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

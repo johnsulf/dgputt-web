@@ -19,6 +19,7 @@ import { AppStoreLinks } from "@/app/components/app-store-links";
 import { ScreenshotPreview } from "@/app/components/screenshot-preview";
 import {
   copy,
+  DATE_MODIFIED,
   FEET,
   INSTAGRAM_URL,
   PATHS,
@@ -41,10 +42,10 @@ function structuredData(locale: JylyLocale, t: JylyCopy) {
       "@type": "WebPage",
       "@id": url,
       url,
-      name: t.h1,
+      name: t.about.heading,
       inLanguage: t.lang,
       description: t.meta.description,
-      dateModified: "2026-12-02",
+      dateModified: DATE_MODIFIED,
       isPartOf: { "@id": `${SITE_URL}/#website` },
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
@@ -220,7 +221,7 @@ function GoodScore({ t }: { t: JylyCopy }) {
             alt={t.good.leaderboardAlt}
             width={1080}
             height={1080}
-            className="h-auto w-full max-w-80 rounded-2xl border"
+            className="h-auto w-64 rounded-2xl border sm:w-80"
           />
         </ScreenshotPreview>
         <figcaption className="max-w-[28ch] text-center text-sm text-foreground/70">
